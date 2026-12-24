@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>2026년 4분기 성과관리 세미나 — 발표안 3종</title>
+  <style>
+    :root {
+      --navy: #17365d;
+      --navy-deep: #0f2542;
+      --blue: #2f5597;
+      --teal: #137b80;
+      --teal-soft: #e9f6f5;
+      --amber-soft: #fff6db;
+      --ink: #1e293b;
+      --muted: #526071;
+      --line: #d4dce6;
+      --pale: #f1f5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: #eef2f7;
+      color: var(--ink);
+      word-break: keep-all;
+      line-height: 1.5;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f2542 0%, #17365d 58%, #136870 100%);
+      color: #ffffff;
+      padding: 46px 24px 42px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-kicker {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ccfbf1;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 14px 0 10px;
+      font-size: 32px;
+      line-height: 1.28;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 15.5px;
+      color: #dbeafe;
+      max-width: 780px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .meta-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+    .main {
+      padding: 32px 24px 56px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .deck-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(15, 37, 66, 0.07);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .deck-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(15, 37, 66, 0.13);
+    }
+    .deck-card.featured { border-top-color: var(--teal); }
+    .deck-card.alt3 { border-top-color: var(--blue); }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .area-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--pale);
+      color: var(--navy);
+    }
+    .deck-card.featured .area-badge {
+      background: var(--teal-soft);
+      color: #0f5f63;
+    }
+    .rec-tag {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+    .deck-card h2 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.38;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .deck-card .desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .deck-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+    }
+    .deck-points li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .deck-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--pale);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .slide-info {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .open-btn:hover { background: var(--blue); }
+    .deck-card.featured .open-btn { background: var(--teal); }
+    .deck-card.featured .open-btn:hover { background: #0f6468; }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--pale);
+      color: var(--navy);
+      font-weight: 800;
+      text-align: center;
+    }
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .key-item {
+      background: var(--pale);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    kbd {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 0 #cbd5e1;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    @media (max-width: 960px) {
+      .cards { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="hero-kicker">2026년 4분기 성과관리 세미나 · 발표안 비교 허브</span>
+      <h1>다중 관계사 계정 보안 자동화 운영 사례 — 발표안 3종</h1>
+      <p>
+        “작은 성공을 성취감으로, 성취감을 자신감으로, 자신감을 새로운 도전으로.”<br>
+        세미나 발표주제 영역과 타 부서 공감 포인트에 맞춰 3가지 버전의 10분 발표 슬라이드를 준비했습니다.
+      </p>
+      <div class="hero-meta">
+        <span class="meta-pill">발표시간: 1인 10분 (발표 6~7분 + Q&amp;A 3분)</span>
+        <span class="meta-pill">대상: 전 부서 참여형 세미나 (비개발 부서 포함)</span>
+        <span class="meta-pill">공개 배포용 일반화(마스킹) 버전</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+      <section class="cards" aria-label="발표안 3종 목록">
+        <article class="deck-card featured">
+          <div class="badge-row">
+            <span class="area-badge">1안 · 어려움 속 끝까지 완수한 사례</span>
+            <span class="rec-tag">강력 추천</span>
+          </div>
+          <h2>한 명이 막혀도 수천 명은 멈추지 않게</h2>
+          <p class="desc">
+            6개 관계사 10개 이기종 DB 계정 보안 자동화 구축 과정에서 겪은 중단·꼬임 장애를 비동기 분리와 무중단 격리 설계로 돌파한 스토리.
+          </p>
+          <ul class="deck-points">
+            <li>세미나 핵심 원칙(상황 → 선택·시행착오 → 배움 → 2027)에 가장 부합</li>
+            <li>Before(동기식 중단) vs After(생성·발송 분리) 시각 다이어그램</li>
+            <li>오프라인 시뮬레이터 &amp; 2인 사전 테스트 안전장치 강조</li>
+          </ul>
+          <div class="card-footer">
+            <span class="slide-info">9장 · 발표 7분 + Q&amp;A 3분</span>
+            <a class="open-btn" href="./deck-1.html">1안 슬라이드 열기 →</a>
+          </div>
+        </article>
+
+        <article class="deck-card">
+          <div class="badge-row">
+            <span class="area-badge">2안 · 작지만 이전보다 나아진 변화</span>
+            <span class="rec-tag">비개발 공감 최적</span>
+          </div>
+          <h2>전체 발송 전 2명에게 먼저, 수 분 걸리던 엑셀을 수 초로</h2>
+          <p class="desc">
+            거창한 기술 용어 대신 현장의 불안과 수고를 줄인 3가지 체감형 개선과 시행착오(“다시 한다면 바꿀 점”) 중심의 친근한 발표안.
+          </p>
+          <ul class="deck-points">
+            <li>일정 변경 공지 2인 사전 테스트 &amp; 카드 문구 4단계 다이어트 전후 비교</li>
+            <li>수천 명 결과 엑셀 수 분 → 수 초 단축 + 미발송 사유 자동 표시</li>
+            <li>겸직자 동일 사번 교차 법인 1통 묶음 발송 &amp; 타 부서 확산 아이디어</li>
+          </ul>
+          <div class="card-footer">
+            <span class="slide-info">8장 · 발표 6.5분 + Q&amp;A 3.5분</span>
+            <a class="open-btn" href="./deck-2.html">2안 슬라이드 열기 →</a>
+          </div>
+        </article>
+
+        <article class="deck-card alt3">
+          <div class="badge-row">
+            <span class="area-badge">3안 · 가장 의미 있는 핵심 성과 (통합형)</span>
+            <span class="rec-tag">올인원 버전</span>
+          </div>
+          <h2>별도 서버 없이 다중 관계사 비밀번호 운영 완전 자동화</h2>
+          <p class="desc">
+            당초 목표 대비 달성 결과(8개 운영 파이프라인·300+ 개선), 비동기 무중단 구조, 현장 디테일 개선과 2027년 도전까지 한 번에 담은 통합안.
+          </p>
+          <ul class="deck-points">
+            <li>성과·아키텍처·보안 경계·현장 체감 개선을 균형 있게 요약</li>
+            <li>6개 관계사 10개 이기종 DB 및 예외 처리 기준 한눈에 정리</li>
+            <li>1안과 2안의 장점을 한 데 묶어 경영진·타 부서 모두 설득</li>
+          </ul>
+          <div class="card-footer">
+            <span class="slide-info">9장 · 발표 7분 + Q&amp;A 3분</span>
+            <a class="open-btn" href="./deck-3.html">3안 슬라이드 열기 →</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h3>어떤 발표안을 고르면 좋을까요?</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 14%;">구분</th>
+              <th style="width: 24%;">추천 상황</th>
+              <th style="width: 34%;">핵심 메시지</th>
+              <th style="width: 28%;">타 부서 Q&amp;A 유도 포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align:center;"><strong>1안</strong></td>
+              <td>문제 해결 과정과 끈기 있는 기술적 돌파를 보여주고 싶을 때</td>
+              <td>“에러가 안 나는 코드보다, 에러가 나도 멈추지 않는 구조”</td>
+              <td>장애 대응 기준, 사전 시뮬레이션 운영 방식</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><strong>2안</strong></td>
+              <td>비개발 부서(기획·HR·디자인·영업)의 공감을 끌어내고 싶을 때</td>
+              <td>“전사 공지와 결과 확인의 마지막 1마일이 신뢰를 만든다”</td>
+              <td>공지 문구 축약 기준, 타 부서 알림 카드 재활용</td>
+            </tr>
+            <tr>
+              <td style="text-align:center;"><strong>3안</strong></td>
+              <td>팀 대표 핵심 성과로 전체 그림과 수치를 종합 보고할 때</td>
+              <td>“별도 서버 없이 2개월간 만든 무중단 보안 운영 체계”</td>
+              <td>관계사별 기준 차이와 2027년 표준화 계획</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h3>슬라이드 조작 단축키 (모든 발표안 공통)</h3>
+        <div class="keys-grid">
+          <div class="key-item"><kbd>←</kbd> <kbd>→</kbd> / <kbd>Space</kbd> <span>이전 · 다음 슬라이드</span></div>
+          <div class="key-item"><kbd>N</kbd> <span>발표자 대본 보기/숨기기</span></div>
+          <div class="key-item"><kbd>G</kbd> <span>전체 목차 그리드 이동</span></div>
+          <div class="key-item"><kbd>T</kbd> <span>10분 타이머 시작/일시정지 (더블클릭 초기화)</span></div>
+          <div class="key-item"><kbd>F</kbd> <span>전체화면 전환</span></div>
+          <div class="key-item"><kbd>Ctrl</kbd>+<kbd>P</kbd> <span>전체 슬라이드 PDF 인쇄</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
