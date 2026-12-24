@@ -4,113 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>3안 · 별도 서버 없이 다중 관계사 비밀번호 운영 완전 자동화</title>
-  <link rel="stylesheet" href="./deck.css">
+  <title>3안 · 별도 서버 없이 완성한 비밀번호 운영 완전 자동화</title>
+  <link rel="stylesheet" href="./deck.css?v=3">
 </head>
 <body class="deck-body">
-  <header class="topbar">
-    <div class="topbar-left">
-      <a class="home-link" href="./index.html">← 목록</a>
-      <span class="topbar-sep">/</span>
-      <span class="topbar-title">3안 · 가장 의미 있는 핵심 성과 (통합형)</span>
-    </div>
-    <div class="topbar-right">
-      <button type="button" class="timer-pill" id="timerBtn" title="클릭: 시작/일시정지 · 더블클릭: 초기화">00:00 / 10:00</button>
-      <button type="button" class="ctrl-btn" id="notesBtn">대본 (N)</button>
-      <button type="button" class="ctrl-btn" id="overviewBtn">목차 (G)</button>
-      <button type="button" class="ctrl-btn" id="fsBtn">전체화면 (F)</button>
-    </div>
-  </header>
+  <main class="deck-stage">
 
-  <main class="stage-wrap">
-    <div class="deck-stage">
-
-      <!-- SLIDE 1: COVER -->
-      <section class="slide cover active">
-        <div class="cover-top">
-          <div class="cover-kicker">2026년 4분기 성과관리 세미나 · 가장 의미 있는 핵심 성과</div>
-          <h1>별도 서버 없이 완성한<br>다중 관계사 비밀번호 완전 자동화</h1>
-          <p class="subtitle">
-            6개 관계사 · 10개 이기종 DB · 수천 명 대상의 정기 변경·비동기 발송·고속 리포트·보안 파기까지<br>
-            2개월, 300회 이상의 개선으로 구축한 무중단 보안 운영 체계
-          </p>
+    <!-- SLIDE 1: COVER -->
+    <section class="slide stone active">
+      <div class="slide-inner cover-layout">
+        <div class="cover-head">
+          <span class="kicker">2026 Q4 성과관리 세미나 · 가장 의미 있는 핵심 성과</span>
+          <span>1인 10분 · 발표 7분 + Q&amp;A 3분</span>
         </div>
-        <div class="cover-bottom">
-          <div class="stat-strip">
-            <div class="stat-item">
-              <div class="val">6개사 · 10개 DB</div>
-              <div class="lbl">A사~F사 이기종 DB 통합</div>
-            </div>
-            <div class="stat-item">
-              <div class="val">8개 파이프라인</div>
-              <div class="lbl">변경·발송·공지·엑셀·파기·검증</div>
-            </div>
-            <div class="stat-item">
-              <div class="val">300+ 개선</div>
-              <div class="lbl">실운영 피드백 기반 고도화</div>
-            </div>
-            <div class="stat-item">
-              <div class="val">추가 서버 0대</div>
-              <div class="lbl">기존 CI/CD + 컨테이너 볼륨 활용</div>
-            </div>
+        <div class="cover-hero">
+          <h1>별도 서버 없이 완성한<br>다중 관계사 비밀번호 자동화</h1>
+          <p>6개 관계사 10개 이기종 DB의 정기 변경 · 비동기 발송 · 고속 리포트 · 보안 파기까지<br>2개월, 300회 이상의 개선으로 구축한 무중단 보안 운영 체계</p>
+        </div>
+        <div class="cover-stats">
+          <div class="cover-stat">
+            <div class="v">6개사 · 10 DB</div>
+            <div class="l">A사~F사 이기종 통합</div>
           </div>
-          <div class="cover-meta">
-            <span>발표 7분 + Q&amp;A 3분 (총 10분)</span>
-            <span>← / → 키로 이동 · N 키로 발표 대본 보기</span>
+          <div class="cover-stat">
+            <div class="v">8개 파이프라인</div>
+            <div class="l">변경·발송·공지·엑셀·파기</div>
+          </div>
+          <div class="cover-stat">
+            <div class="v">300+ 개선</div>
+            <div class="l">실운영 피드백 빠른 반영</div>
+          </div>
+          <div class="cover-stat">
+            <div class="v">추가 서버 0대</div>
+            <div class="l">기존 CI/CD + 컨테이너 활용</div>
           </div>
         </div>
-        <div class="speaker-note">안녕하세요. 오늘 2026년 가장 의미 있는 핵심 성과로, 별도 서버 증설 없이 6개 관계사 수천 명의 비밀번호 정기 변경과 메신저 안내를 무중단 자동화 체계로 구축한 사례를 공유드리겠습니다. 목표 대비 달성 결과, 구조 전환, 현업 체감 개선, 2027년 계획까지 7분 안에 정리해 말씀드리겠습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">안녕하세요. 오늘 2026년 가장 의미 있는 핵심 성과로, 별도 서버 증설 없이 6개 관계사 수천 명의 비밀번호 정기 변경과 메신저 안내를 무중단 자동화 체계로 구축한 사례를 공유드리겠습니다.</div>
+    </section>
 
-      <!-- SLIDE 2: GOAL VS ACHIEVEMENT -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">01 / 목표 대비 달성 결과</div>
-            <h2>단순 변경 스크립트에서 8종 표준 운영 체계로</h2>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 2: GOAL VS ACHIEVEMENT -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">01 · 목표 대비 결과</span>
+          <h2>단순 변경 스크립트에서 8종 표준 운영 체계로</h2>
         </div>
-        <div class="slide-body">
-          <div class="split-2 divided">
-            <div>
-              <div class="rule-num">당초 목표</div>
-              <h3 style="margin:0 0 14px;font-size:19px;">정기 변경 및 메신저 개별 안내</h3>
-              <ul class="clean-list muted">
+        <div class="s-body">
+          <div class="g-2">
+            <div class="bento">
+              <span class="b-tag muted">당초 목표</span>
+              <h3>정기 변경 및 메신저 개별 안내</h3>
+              <ul class="pts">
                 <li>6개 관계사 재직자 비밀번호 정기 변경 자동화</li>
                 <li>변경된 비밀번호를 사내 메신저로 개별 발송</li>
                 <li>별도 관리 웹 서버 없이 기존 인프라 안에서 운영</li>
               </ul>
             </div>
-            <div>
-              <div class="rule-num">실제 달성 결과</div>
-              <h3 style="margin:0 0 14px;font-size:19px;">전 생애주기 8개 파이프라인 완비</h3>
-              <ul class="clean-list accent">
-                <li><strong>정기/수동 변경 + 비동기 발송</strong> (변경·발송 파이프라인 분리)</li>
+            <div class="bento tint">
+              <span class="b-tag">실제 달성 결과</span>
+              <h3>전 생애주기 8개 파이프라인 완비</h3>
+              <ul class="pts">
+                <li><strong>변경 · 발송 비동기 분리</strong> + 미발송 건 선별 재발송</li>
                 <li><strong>2종 엑셀 추출</strong> — 수 초 고속 엑셀 + 원천 대조 정밀 엑셀</li>
                 <li><strong>별도 카드형 일정 공지</strong> + 2인 사전 테스트 발송</li>
                 <li><strong>오프라인 시뮬레이터 · 7일 자동 만료 · 수동 파기 · CI 자동 검증</strong></li>
               </ul>
             </div>
           </div>
-          <div class="footnote">
-            비밀번호를 바꾸는 기능에서 멈추지 않고, <strong>확인 → 재발송 → 공지 → 파기 → 사전 검증</strong>까지 운영의 전 과정을 하나의 자동화 플랫폼에 표준화했습니다.
-          </div>
         </div>
-        <div class="speaker-note">당초 목표는 6개 관계사 재직자 비밀번호를 정기 변경하고 메신저로 보내는 것이었습니다. 실제 운영을 준비하면서 누락자 재발송, HR·관리자용 빠른 엑셀, 일정 공지, 7일 만료와 수동 파기, 사전 시뮬레이션까지 필요하다는 걸 확인했고, 총 8개의 운영 파이프라인으로 완성했습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">당초 목표는 정기 변경과 메신저 발송 자동화였지만, 실운영에 필요한 재발송·고속 엑셀·일정 공지·만료 파기·시뮬레이션까지 총 8개 표준 파이프라인으로 완성했습니다.</div>
+    </section>
 
-      <!-- SLIDE 3: 6 COMPANIES 10 DBS -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">02 / 대상 범위와 보안 경계</div>
-            <h2>서로 다른 6개사 10개 원천 DB를 하나의 기준으로</h2>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 3: 6 COMPANIES 10 DBS -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">02 · 대상 범위와 보안 경계</span>
+          <h2>서로 다른 6개사 10개 원천 DB를 하나의 기준으로</h2>
         </div>
-        <div class="slide-body">
-          <table class="ed-table">
+        <div class="s-body">
+          <table class="ppt-table">
             <thead>
               <tr>
                 <th style="width:16%;">대상 법인</th>
@@ -120,292 +95,281 @@
             </thead>
             <tbody>
               <tr>
-                <td class="col-key">A사</td>
+                <td>A사</td>
                 <td>복수 RDBMS (2개)</td>
                 <td>재직자 교집합 기준 + 특수 부서 그룹 별도 엑셀 자동 분리</td>
               </tr>
               <tr>
-                <td class="col-key">B사</td>
+                <td>B사</td>
                 <td>복수 RDBMS (2개)</td>
                 <td>재직 기준 연동 + 통합 SSO(연락처 우선·사번 보완) 매핑 기준축</td>
               </tr>
               <tr>
-                <td class="col-key">C사</td>
+                <td>C사</td>
                 <td>복수 RDBMS (2개)</td>
                 <td>보조 인증 계정 포함 연동 + 겸직자 교차 법인 수신 ID 매칭</td>
               </tr>
               <tr>
-                <td class="col-key">D사</td>
+                <td>D사</td>
                 <td>이기종 · 레거시 DB 포함 (2개)</td>
                 <td>구형 레거시 호환 계층 적용 + 단독 계정 유형 모두 지원</td>
               </tr>
               <tr>
-                <td class="col-key">E사 · F사</td>
+                <td>E사 · F사</td>
                 <td>단일 RDBMS 각 1개 (2개)</td>
                 <td>각사 재직자 기준 적용 + 초기 NULL 비밀번호 안전 반영·복원</td>
               </tr>
             </tbody>
           </table>
-          <div class="footnote">
-            <strong>보안 경계:</strong> 평문 비밀번호·연락처·식별자·토큰·키는 실행 로그에 일절 기록하지 않으며, 로컬 보관값은 대칭키 암호화 및 <strong>7일 경과 시 자동 만료</strong>됩니다.
+          <div class="slide-foot">
+            <span>보안 경계 — 평문 비밀번호·연락처·토큰 로그 무노출 · 로컬 암호화 보관 및 7일 자동 만료</span>
+            <span>Security Boundary</span>
           </div>
         </div>
-        <div class="speaker-note">6개 관계사에 10개 DB가 서로 다른 엔진과 구형 레거시 환경까지 섞여 있었고, 단독 계정이나 특수 부서 그룹, 보조 계정 등 법인별 예외도 많았습니다. 이를 하나의 표준 파이프라인으로 통합하면서도 평문 비밀번호와 연락처, 토큰이 로그에 남지 않도록 보안 경계를 지켰습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">6개 관계사 10개 DB가 구형 레거시까지 섞여 있었고 법인별 예외도 많았습니다. 이를 하나의 기준으로 통합하면서도 민감 정보가 로그에 남지 않도록 보안 경계를 철저히 지켰습니다.</div>
+    </section>
 
-      <!-- SLIDE 4: ARCHITECTURE BREAKTHROUGH -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">03 / 과정에서의 전환점</div>
-            <h2>동기식 중단 한계에서 비동기 무중단 파이프라인으로</h2>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 4: ARCHITECTURE (DARK IMPACT SLIDE!) -->
+    <section class="slide dark">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">03 · 과정에서의 전환점</span>
+          <h2>동기식 중단 한계에서 비동기 무중단 파이프라인으로</h2>
+          <p class="lead">뒷단 발송 오류가 전체를 멈추던 초기 구조에서, 로컬 Queue 기반 비동기 분리로 전환했습니다.</p>
         </div>
-        <div class="slide-body">
-          <div class="diagram">
-            <div class="diagram-row">
-              <div class="d-node">
-                <div class="d-step">STEP 1</div>
-                <div class="d-title">수집 · SSO · DB 변경</div>
-                <div class="d-sub">법인·개인 단위 격리<br>실패 1건만 스킵</div>
-              </div>
-              <div class="d-arrow">→</div>
-              <div class="d-node focus">
-                <div class="d-step">STEP 2</div>
-                <div class="d-title">로컬 Queue 적재</div>
-                <div class="d-sub">완성 알림 카드 저장 후<br>생성기 즉시 종료</div>
-              </div>
-              <div class="d-arrow">→</div>
-              <div class="d-node focus">
-                <div class="d-step">STEP 3</div>
-                <div class="d-title">비동기 발송 워커</div>
-                <div class="d-sub">분당 ~240건 제어<br>1/2회차 자동 재시도</div>
-              </div>
-              <div class="d-arrow">→</div>
-              <div class="d-node">
-                <div class="d-step">STEP 4</div>
-                <div class="d-title">영수증 동기화</div>
-                <div class="d-sub">중복 발송 차단 +<br>누락 건만 초경량 재발송</div>
-              </div>
-            </div>
-          </div>
+        <div class="s-body">
+          <div class="svg-stage">
+            <svg viewBox="0 0 1080 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="비동기 무중단 파이프라인">
+              <rect x="0" y="14" width="234" height="128" rx="14" fill="#1C1F26"/>
+              <text x="24" y="50" fill="#6C7382" font-size="12" font-weight="700">STEP 1</text>
+              <text x="24" y="80" fill="#F7F8FA" font-size="18" font-weight="800">수집 · SSO · DB 변경</text>
+              <text x="24" y="108" fill="#A3AAB8" font-size="13.5">법인·개인 격리 / 실패 1건만 스킵</text>
 
-          <div class="split-2 divided">
-            <div>
-              <div class="rule-num">BEFORE · 겪었던 시행착오</div>
-              <ul class="clean-list muted">
-                <li>발송 오류가 앞단 상태 락과 얽혀 다음 회차까지 차단 유발</li>
-                <li>재발송할 때마다 6개사 원천 DB를 처음부터 재조회</li>
-                <li>스케줄 기준 브랜치 혼선 → 직전 실행 이력 사전 확인 정착</li>
-              </ul>
-            </div>
-            <div>
-              <div class="rule-num">AFTER · 비동기 무중단 효과</div>
-              <ul class="clean-list accent">
-                <li><strong>부분 실패 격리</strong> — 1개사·1명 오류가 나도 나머지 전원 완주</li>
-                <li><strong>자동 회복</strong> — 토큰 자동 재발급, 일시 오류 2회차 자동 재시도</li>
-                <li><strong>가벼운 재처리</strong> — 원천 DB 조회 0회로 미발송 건만 즉시 발송</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="speaker-note">가장 큰 전환점은 비동기 분리 재설계였습니다. 초기 동기식 구조에서는 메신저 발송 중 일시 오류만 나도 전체가 멈추고 다음 회차까지 꼬였습니다. DB 변경·카드 생성과 발송 워커를 로컬 대기열로 분리한 뒤에는 한 법인이나 한 명이 실패해도 나머지는 끝까지 완주하고, 누락 건만 원천 DB 조회 없이 가볍게 재발송할 수 있게 됐습니다.</div>
-      </section>
+              <path d="M246 78H280M280 78L272 71M280 78L272 85" stroke="#6DA0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-      <!-- SLIDE 5: FIELD DETAILS -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">04 / 현업 체감 개선</div>
-            <h2>운영자와 직원의 불편까지 줄인 세 가지 디테일</h2>
+              <rect x="292" y="14" width="212" height="128" rx="14" fill="#1648CE"/>
+              <text x="316" y="50" fill="#C7DBFF" font-size="12" font-weight="700">STEP 2</text>
+              <text x="316" y="80" fill="#FFFFFF" font-size="18" font-weight="800">로컬 Queue 적재</text>
+              <text x="316" y="108" fill="#DCE8FF" font-size="13.5">완성 카드 저장 후 즉시 종료</text>
+
+              <path d="M516 78H550M550 78L542 71M550 78L542 85" stroke="#6DA0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="562" y="14" width="248" height="128" rx="14" fill="#1C1F26"/>
+              <text x="586" y="50" fill="#6DA0FF" font-size="12" font-weight="700">STEP 3</text>
+              <text x="586" y="80" fill="#F7F8FA" font-size="18" font-weight="800">비동기 발송 워커</text>
+              <text x="586" y="108" fill="#A3AAB8" font-size="13.5">분당 ~240건 · 1/2회차 재시도</text>
+
+              <path d="M822 78H856M856 78L848 71M856 78L848 85" stroke="#6DA0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="868" y="14" width="212" height="128" rx="14" fill="#1C1F26"/>
+              <text x="892" y="50" fill="#6C7382" font-size="12" font-weight="700">STEP 4</text>
+              <text x="892" y="80" fill="#F7F8FA" font-size="18" font-weight="800">영수증 동기화</text>
+              <text x="892" y="108" fill="#A3AAB8" font-size="13.5">중복 차단 · 미발송 선별 재발송</text>
+            </svg>
           </div>
-          <span class="time-chip">1분</span>
-        </div>
-        <div class="slide-body">
-          <div class="cols-3">
-            <div class="rule-block accent">
-              <div class="rule-num">01 · 사전 테스트</div>
-              <h3>일정 공지 2인 테스트 &amp; 4차 수정</h3>
-              <p>별도 카드형 공지를 만들어 팀장·담당자 2명에게 먼저 보내고, 중복 문구 삭제 및 <code>기존 비밀번호 유지</code> 1줄 통합 후 안전 발송했습니다.</p>
+          <div class="g-2">
+            <div class="bento">
+              <span class="b-tag" style="color:#6c7382;">BEFORE</span>
+              <p>발송 오류 시 락 점유·다음 회차 차단, 재발송마다 6개사 원천 DB 처음부터 재조회</p>
             </div>
-            <div class="rule-block accent">
-              <div class="rule-num">02 · 리포트 속도</div>
+            <div class="bento">
+              <span class="b-tag" style="color:#6da0ff;">AFTER</span>
+              <p>1개사·1명 실패해도 나머지 전원 완주, 토큰 자동 재발급·2회차 재시도, 원천 DB 조회 0회 재발송</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="speaker-note">가장 큰 전환점은 비동기 분리였습니다. 변경과 발송을 로컬 Queue로 나눈 뒤 한 법인이나 한 명이 실패해도 나머지는 끝까지 완주하고, 누락 건만 원천 DB 조회 없이 가볍게 재발송할 수 있게 됐습니다.</div>
+    </section>
+
+    <!-- SLIDE 5: FIELD DETAILS -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">04 · 현업 체감 개선</span>
+          <h2>운영자와 직원의 불편까지 줄인 세 가지 디테일</h2>
+        </div>
+        <div class="s-body">
+          <div class="g-3">
+            <div class="bento tint">
+              <span class="b-tag">01 · 사전 테스트</span>
+              <h3>일정 공지 2인 테스트 &amp; 4차 축약</h3>
+              <p>별도 카드형 공지를 만들어 팀장·담당자 2명에게 먼저 보내고, 중복 문구 삭제·1줄 통합 후 혼선 없이 전사 발송했습니다.</p>
+            </div>
+            <div class="bento">
+              <span class="b-tag">02 · 리포트 속도</span>
               <h3>수천 명 엑셀 수 분 → 수 초</h3>
-              <p>로컬 보관소 기반 고속 추출을 분리해 수 초 만에 회사별·관리자 파일을 생성하고, 미발송 사유 코드와 텍스트 포맷(앞자리 0 보존)을 자동화했습니다.</p>
+              <p>로컬 보관소 기반 고속 추출을 분리하고, 미발송 사유 코드 자동 기입과 사번 앞자리 0 보존을 적용했습니다.</p>
             </div>
-            <div class="rule-block accent">
-              <div class="rule-num">03 · 겸직자 보완</div>
+            <div class="bento">
+              <span class="b-tag">03 · 겸직자 보완</span>
               <h3>동일 사번 1통 묶음 발송</h3>
-              <p>한 법인에 연락처가 비어 있어도 동일 사번 고유 수신 ID가 1개 확정되면 두 법인 비밀번호를 1통으로 합쳐 보내고, 중복 사번은 자동 격리합니다.</p>
+              <p>한 법인에 연락처가 비어 있어도 고유 수신 ID 1개 확정 시 두 법인 비밀번호를 1통으로 합쳐 발송합니다.</p>
             </div>
           </div>
-          <div class="footnote">
-            돌아가기만 하는 배치가 아니라, <strong>누구나 안심하고 테스트·발송·엑셀 전달까지 마칠 수 있는 실무 도구</strong>로 다듬었습니다.
-          </div>
         </div>
-        <div class="speaker-note">기술 구조만큼 현장에서 체감하는 디테일도 챙겼습니다. 일정 변경 공지 때는 2인 사전 테스트로 4번 문구를 다듬어 보냈고, 결과 엑셀도 수 분에서 수 초로 줄이면서 미발송 사유가 바로 나오게 했습니다. 겸직자분들도 동일 사번 기준으로 1통에 묶어 보내 누락을 줄였습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">기술 구조만큼 현장에서 체감하는 디테일도 챙겼습니다. 2인 사전 테스트로 공지 문구를 4번 다듬어 보냈고, 결과 엑셀을 수 초로 줄였으며, 겸직자 누락도 1통 묶음 발송으로 해결했습니다.</div>
+    </section>
 
-      <!-- SLIDE 6: SAFETY GUARDRAILS -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">05 / 운영 안전장치</div>
-            <h2>사람의 주의력 대신 시스템이 막아 주는 네 가지 장치</h2>
-          </div>
-          <span class="time-chip">45초</span>
+    <!-- SLIDE 6: SAFETY GUARDRAILS -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">05 · 운영 안전장치</span>
+          <h2>사람의 주의력 대신 시스템이 막아 주는 네 가지 장치</h2>
         </div>
-        <div class="slide-body">
-          <div class="split-2">
-            <div class="surface-panel">
-              <h3>01 · 오프라인 가상 시뮬레이터</h3>
-              <p style="margin:0;font-size:14.5px;line-height:1.6;color:#4e5968;">외부 네트워크를 완전 차단한 상태에서 수천 건 발송·오류율·2회차 재시도를 사전 리허설해 대규모 변경 전 리스크를 검증합니다.</p>
+        <div class="s-body">
+          <div class="g-2">
+            <div class="bento">
+              <span class="b-tag">01</span>
+              <h3>오프라인 가상 시뮬레이터</h3>
+              <p>네트워크를 완전 차단한 채 수천 건 발송·오류율·2회차 재시도를 사전 리허설합니다.</p>
             </div>
-            <div class="surface-panel">
-              <h3>02 · 동시 실행 차단 &amp; 잔여 정리</h3>
-              <p style="margin:0;font-size:14.5px;line-height:1.6;color:#4e5968;">8개 운영 파이프라인이 공통 동시성 잠금을 공유하고, 시작 시 이전 취소된 잔여 컨테이너를 자동 정리해 충돌을 막습니다.</p>
+            <div class="bento">
+              <span class="b-tag">02</span>
+              <h3>동시 실행 차단 &amp; 잔여 정리</h3>
+              <p>8개 파이프라인이 공통 잠금을 공유하고, 시작 시 이전 잔여 컨테이너를 자동 정리합니다.</p>
             </div>
-            <div class="surface-panel">
-              <h3>03 · 7일 자동 만료 &amp; 즉시 수동 파기</h3>
-              <p style="margin:0;font-size:14.5px;line-height:1.6;color:#4e5968;">발급 후 7일이 지나면 평문 복호화·엑셀 출력이 자동 차단되며, 필요 시 수동 파기로 기준 시각 이전 보관값만 즉시 삭제합니다.</p>
+            <div class="bento">
+              <span class="b-tag">03</span>
+              <h3>7일 자동 만료 &amp; 즉시 수동 파기</h3>
+              <p>발급 7일 경과 시 평문 출력이 자동 차단되며, 필요 시 기준 시각 이전 보관값만 즉시 삭제합니다.</p>
             </div>
-            <div class="surface-panel">
-              <h3>04 · 중복 발송 차단 &amp; CI 자동 검증</h3>
-              <p style="margin:0;font-size:14.5px;line-height:1.6;color:#4e5968;">이미 발송 완료된 인원은 재발송 큐에서 자동 제외되며, 코드 변경 시 컨테이너 기반 자동화 검증을 통과해야 반영됩니다.</p>
+            <div class="bento">
+              <span class="b-tag">04</span>
+              <h3>중복 발송 차단 &amp; CI 자동 검증</h3>
+              <p>이미 발송 완료된 인원은 재발송 큐에서 자동 제외되며, 컨테이너 기반 자동 검증 통과 후 반영됩니다.</p>
             </div>
           </div>
         </div>
-        <div class="speaker-note">운영자가 실수하기 어렵도록 안전장치도 네 가지로 마련했습니다. 오프라인 가상 시뮬레이터, 동시 실행 잠금과 잔여 컨테이너 정리, 7일 자동 만료와 수동 파기, 그리고 중복 발송 차단과 자동 CI 검증입니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">운영자가 실수하기 어렵도록 오프라인 시뮬레이터, 동시 실행 잠금, 7일 만료와 수동 파기, 중복 발송 차단과 CI 자동 검증까지 네 가지 안전장치를 갖췄습니다.</div>
+    </section>
 
-      <!-- SLIDE 7: ORGANIZATIONAL IMPACT -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">06 / 조직의 변화</div>
-            <h2>추가 인력·서버 없이 지속 가능한 보안 운영 기반 확보</h2>
-          </div>
-          <span class="time-chip">45초</span>
+    <!-- SLIDE 7: ORGANIZATIONAL IMPACT -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">06 · 조직의 변화</span>
+          <h2>추가 인력 · 서버 없이 지속 가능한 보안 운영 기반 확보</h2>
         </div>
-        <div class="slide-body">
-          <div class="cols-3">
-            <div class="rule-block">
-              <div class="rule-num">보안 수준</div>
+        <div class="s-body">
+          <div class="g-3">
+            <div class="bento">
+              <span class="b-tag">보안 수준</span>
               <h3>정기 로테이션 상시 가동</h3>
-              <p>6개 관계사 전 재직자 대상 정기 변경을 상시 운영할 수 있고, 평문 무노출·7일 만료·즉시 파기로 2차 유출 위험을 낮췄습니다.</p>
+              <p>6개 관계사 전 재직자 대상 정기 변경을 상시 운영하고, 7일 만료·즉시 파기로 2차 유출 위험을 낮췄습니다.</p>
             </div>
-            <div class="rule-block">
-              <div class="rule-num">운영 효율</div>
+            <div class="bento">
+              <span class="b-tag">운영 효율</span>
               <h3>선별 재처리 · 즉시 대응</h3>
-              <p>장애 시 전체 재실행 대신 미발송 건만 선별 재발송하고, 수 초 내 결과 엑셀과 사유 코드로 현업 문의에 빠르게 대응합니다.</p>
+              <p>장애 시 전체 재실행 대신 미발송 건만 선별 발송하고, 수 초 내 결과 엑셀로 문의에 빠르게 대응합니다.</p>
             </div>
-            <div class="rule-block">
-              <div class="rule-num">업무 방식</div>
-              <h3>당일 검증 · 반영 루프</h3>
-              <p>현장 피드백을 당일 수정하고 자동 검증까지 마치는 빠른 개선 리듬과, 타 부서로 이식 가능한 운영 패턴을 확보했습니다.</p>
+            <div class="bento">
+              <span class="b-tag">업무 방식</span>
+              <h3>당일 검증 · 반영 리듬</h3>
+              <p>현장 피드백을 당일 수정하고 자동 검증까지 끝내는 빠른 개선 루프와 재사용 가능한 패턴을 확보했습니다.</p>
             </div>
           </div>
         </div>
-        <div class="speaker-note">결과적으로 추가 인력이나 서버 없이도 6개 관계사 정기 보안 운영을 안정적으로 돌릴 기반을 확보했고, 문제 발생 시 실패 건만 선별 대응할 수 있게 됐습니다. 현장 피드백을 당일 검증·반영하는 실행 리듬도 함께 자리 잡았습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">추가 인력이나 서버 없이 6개 관계사 정기 보안 운영을 안정적으로 돌릴 기반을 마련했고, 장애 시 실패 건만 선별 대응하며 현장 피드백을 당일 반영하는 업무 방식이 자리 잡았습니다.</div>
+    </section>
 
-      <!-- SLIDE 8: LEARNINGS & 2027 -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">07 / 배운 점과 2027년 과제</div>
-            <h2>직접 엮어 보았기에 선명해진 내년의 첫 과제</h2>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 8: LEARNINGS & 2027 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">07 · 배운 점과 2027년 과제</span>
+          <h2>직접 엮어 보았기에 선명해진 내년의 첫 과제</h2>
         </div>
-        <div class="slide-body">
-          <div class="split-2 divided">
-            <div>
-              <div class="rule-num">2026년 핵심 배움</div>
-              <ul class="clean-list">
-                <li><strong>무중단 격리 + 비동기 분리</strong>가 대규모 운영 안정성의 핵심</li>
-                <li><strong>시뮬레이터 · 2인 사전 테스트</strong>가 현장 사고를 막는 가장 저렴한 보험</li>
-                <li>안내 문구와 엑셀 같은 <strong>현업 접점 디테일</strong>이 체감 가치를 완성</li>
+        <div class="s-body">
+          <div class="g-2">
+            <div class="bento">
+              <span class="b-tag muted">2026년 핵심 배움</span>
+              <h3>무중단 격리와 사전 테스트의 힘</h3>
+              <ul class="pts">
+                <li><strong>비동기 분리 + 격리</strong>가 대규모 배치 안정성의 핵심</li>
+                <li><strong>시뮬레이터 · 2인 테스트</strong>가 사고를 막는 가장 저렴한 보험</li>
+                <li>안내 문구와 엑셀 같은 <strong>현업 접점 디테일</strong>이 신뢰를 완성</li>
               </ul>
             </div>
-            <div>
-              <div class="rule-num">2027년 새로운 도전</div>
-              <div class="accent-panel" style="margin-bottom:14px;">
-                <h3>가장 먼저 시도할 1가지</h3>
-                <p><strong>6개 관계사 재직·퇴사자 판별 및 통합 계정 식별 기준 표준화</strong> 착수</p>
-              </div>
-              <p style="margin:0;font-size:14.5px;line-height:1.6;color:#4e5968;">
-                함께 검증된 무중단 비동기 패턴과 사내 메신저 카드 공지 템플릿을 타 부서 공통 업무로 확산하겠습니다.
-              </p>
+            <div class="bento solid">
+              <span class="b-tag">2027년 가장 먼저 시도할 1가지</span>
+              <h3>6개 관계사 재직·퇴사자 판별 및 통합 계정 식별 기준 표준화</h3>
+              <p>함께 검증된 무중단 비동기 패턴과 사내 메신저 카드 공지 템플릿을 타 부서 공통 업무로 확산하겠습니다.</p>
             </div>
           </div>
         </div>
-        <div class="speaker-note">올해 6개사 10개 DB를 직접 엮어 보면서 내년 과제가 선명해졌습니다. 2027년에는 관계사마다 제각각인 재직·퇴사자 판별과 계정 식별 기준을 표준화하는 일부터 가장 먼저 시작하고, 이번에 검증된 무중단 비동기 패턴과 카드 공지 템플릿을 타 부서 업무에도 확산해 보고 싶습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">올해 6개사 10개 DB를 직접 엮어 보면서 내년 과제가 선명해졌습니다. 2027년에는 관계사마다 다른 재직·계정 식별 기준을 표준화하는 일부터 가장 먼저 착수하고, 카드 공지 템플릿을 타 부서로 확산하겠습니다.</div>
+    </section>
 
-      <!-- SLIDE 9: Q&A -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">08 / Q&amp;A</div>
-            <h2>감사합니다 · 질문과 의견을 기다립니다</h2>
-          </div>
-          <span class="time-chip">Q&amp;A 3분</span>
+    <!-- SLIDE 9: Q&A -->
+    <section class="slide stone">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">08 · Q&amp;A</span>
+          <h2>감사합니다 · 질문과 의견을 기다립니다</h2>
+          <p class="lead">별도 서버가 없어 포기하는 대신, 분리·격리·사전 테스트 원칙으로 6개 관계사 무중단 보안 운영을 현실로 만들었습니다.</p>
         </div>
-        <div class="slide-body">
-          <div class="cols-3">
-            <div class="rule-block">
-              <div class="rule-num">운영 안정성</div>
+        <div class="s-body">
+          <div class="g-3">
+            <div class="bento">
+              <span class="b-tag">운영 안정성</span>
               <h3>비동기 큐 · 자동 재시도</h3>
-              <p>10개 이기종 DB 연동, 로컬 Queue 분리, 2회차 자동 재시도 및 오프라인 시뮬레이션 방식</p>
+              <p>10개 이기종 DB 연동, 로컬 Queue 분리, 2회차 재시도 및 오프라인 시뮬레이션</p>
             </div>
-            <div class="rule-block">
-              <div class="rule-num">현업 커뮤니케이션</div>
+            <div class="bento">
+              <span class="b-tag">현업 커뮤니케이션</span>
               <h3>사전 테스트 · 고속 엑셀</h3>
-              <p>일정 공지 2인 테스트, 카드 문구 4단계 축약, 겸직자 1통 묶음 발송 및 엑셀 활용</p>
+              <p>일정 공지 2인 테스트, 문구 4단계 축약, 겸직자 묶음 발송 및 엑셀 활용</p>
             </div>
-            <div class="rule-block">
-              <div class="rule-num">타 부서 확산</div>
+            <div class="bento">
+              <span class="b-tag">타 부서 확산</span>
               <h3>2027년 공동 활용</h3>
-              <p>기획·HR·디자인·영업 부서의 전사 공지·정기 취합 업무에 카드 공지·테스트 체계 재활용 방안</p>
+              <p>기획·HR·디자인·영업 부서의 전사 공지·정기 취합 업무에 재활용 방안</p>
             </div>
-          </div>
-          <div class="footnote">
-            별도 서버가 없어서 포기하는 대신, <strong>분리·격리·사전 테스트</strong>라는 원칙으로 6개 관계사 수천 명의 무중단 보안 운영을 현실로 만들었습니다.
           </div>
         </div>
-        <div class="speaker-note">이상으로 발표를 마치겠습니다. 기술적인 부분부터 현업 안내 방식, 타 부서 활용 아이디어까지 어떤 질문이든 편하게 주시면 답변드리겠습니다. 경청해 주셔서 감사합니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">이상으로 발표를 마치겠습니다. 기술적인 부분부터 현업 안내 방식, 타 부서 활용 아이디어까지 어떤 질문이든 편하게 주시면 답변드리겠습니다. 감사합니다.</div>
+    </section>
 
-    </div>
   </main>
 
   <aside class="notes-panel" id="notesPanel" aria-live="polite">
-    <div class="notes-label">발표자 대본 (N 키로 닫기)</div>
+    <div class="notes-label">발표자 대본 (N 닫기)</div>
     <p class="notes-text" id="notesText"></p>
   </aside>
 
-  <footer class="bottombar">
-    <div class="nav-group">
-      <button type="button" class="ctrl-btn" id="prevBtn">← 이전</button>
-      <span class="slide-counter" id="slideCounter">01 / 09</span>
-      <button type="button" class="ctrl-btn" id="nextBtn">다음 →</button>
-    </div>
-    <div class="progress-track" id="progressTrack" title="클릭하여 슬라이드 이동">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-    <span class="shortcut-hint">←/→ 이동 · N 대본 · G 목차 · T 타이머</span>
-  </footer>
+  <nav class="floating-nav" aria-label="슬라이드 조작">
+    <a class="f-btn" href="./index.html">목록</a>
+    <span class="f-sep"></span>
+    <button type="button" class="f-btn" id="prevBtn">←</button>
+    <span class="f-counter" id="slideCounter">01 / 09</span>
+    <button type="button" class="f-btn" id="nextBtn">→</button>
+    <span class="f-sep"></span>
+    <button type="button" class="f-btn f-timer" id="timerBtn" title="클릭 시작/정지 · 더블클릭 초기화">00:00</button>
+    <button type="button" class="f-btn" id="notesBtn" title="단축키 N">대본</button>
+    <button type="button" class="f-btn" id="overviewBtn" title="단축키 G">목차</button>
+    <button type="button" class="f-btn" id="fsBtn" title="단축키 F">전체</button>
+  </nav>
+
+  <div class="edge-progress" id="progressTrack" title="클릭하여 이동">
+    <div class="edge-progress-fill" id="progressFill"></div>
+  </div>
 
   <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
     <div class="overview-head">
       <h2>3안 · 전체 슬라이드 목차 (9장)</h2>
-      <button type="button" class="ctrl-btn" id="closeOverviewBtn">닫기 (ESC)</button>
+      <button type="button" class="ov-close" id="closeOverviewBtn">닫기 (ESC)</button>
     </div>
     <div class="overview-grid" id="overviewGrid"></div>
   </div>
 
-  <script src="./deck.js"></script>
+  <script src="./deck.js?v=3"></script>
 </body>
 </html>

@@ -4,218 +4,146 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>2026 4분기 성과관리 세미나 — 발표안 3종</title>
+  <title>2026 4분기 성과관리 세미나 · 발표안 3종</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
       --bg: #ffffff;
-      --subtle: #f9fafb;
-      --ink: #191f28;
-      --body: #4e5968;
-      --muted: #8b95a1;
-      --line: #e5e8eb;
-      --accent: #3182f6;
-      --accent-soft: #f2f7ff;
+      --bento: #f4f5f7;
+      --bento-hover: #eceef2;
+      --ink: #14161a;
+      --body: #525866;
+      --muted: #8a92a0;
+      --line: #e4e7ec;
+      --accent: #1648ce;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, sans-serif;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--ink);
       word-break: keep-all;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 64px 28px 88px;
+      padding: 72px 32px 96px;
     }
     header {
-      padding-bottom: 36px;
-      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 52px;
     }
     .kicker {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     h1 {
       margin: 0;
-      font-size: 36px;
-      line-height: 1.28;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.2;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
     }
     .lead {
-      margin: 14px 0 0;
-      font-size: 16px;
+      margin: 16px 0 0;
+      font-size: 17px;
       line-height: 1.6;
       color: var(--body);
-      max-width: 680px;
+      max-width: 600px;
     }
-    .meta-line {
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .deck-list {
-      margin-top: 8px;
-    }
-    .deck-row {
+    .grid {
       display: grid;
-      grid-template-columns: 76px 1fr 160px;
-      gap: 24px;
-      align-items: start;
-      padding: 32px 0;
-      border-bottom: 1px solid var(--line);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
-    .deck-num {
-      font-size: 13px;
+    .tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: var(--bento);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .tile:hover {
+      background: var(--bento-hover);
+      transform: translateY(-3px);
+    }
+    .tile.dark {
+      background: #121418;
+      color: #f7f8fa;
+    }
+    .tile.dark:hover {
+      background: #1a1d24;
+    }
+    .tile.dark .t-area { color: #6da0ff; }
+    .tile.dark p { color: #a3aab8; }
+    .tile.dark .t-foot { border-top-color: #272b35; color: #a3aab8; }
+    .tile.dark .t-arrow { color: #ffffff; }
+
+    .t-area {
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--accent);
-      padding-top: 5px;
-      font-variant-numeric: tabular-nums;
+      margin-bottom: 12px;
     }
-    .deck-area {
+    .tile h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .tile p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--body);
+    }
+    .t-foot {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 13px;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 6px;
     }
-    .deck-row h2 {
-      margin: 0 0 10px;
-      font-size: 22px;
-      line-height: 1.35;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .t-arrow {
+      font-weight: 700;
+      color: var(--ink);
     }
-    .deck-row p {
-      margin: 0 0 14px;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--body);
-      max-width: 620px;
-    }
-    .points {
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    .foot-bar {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 13.5px;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
       color: var(--muted);
-    }
-    .points li::before {
-      content: "· ";
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .deck-action {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      padding-top: 4px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
-      border-radius: 7px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      background: var(--bg);
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:hover {
-      border-color: var(--ink);
-    }
-    .btn.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-    .btn.primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-    .slide-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .section {
-      margin-top: 48px;
-    }
-    .section h3 {
-      margin: 0 0 16px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    th {
-      text-align: left;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 0 12px 10px 0;
-      border-bottom: 1.5px solid var(--ink);
-    }
-    td {
-      padding: 13px 12px 13px 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--body);
-      vertical-align: top;
-      line-height: 1.5;
-    }
-    td:first-child {
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
     }
     .keys {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 22px;
-      padding: 18px 20px;
-      background: var(--subtle);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 13.5px;
-      color: var(--body);
+      gap: 14px;
     }
-    kbd {
-      font-family: Consolas, monospace;
-      font-size: 12px;
-      font-weight: 700;
+    .keys strong {
       color: var(--ink);
-      background: #ffffff;
-      border: 1px solid #d1d6db;
-      border-radius: 4px;
-      padding: 2px 6px;
-      margin-right: 4px;
+      font-weight: 700;
     }
-    @media (max-width: 780px) {
-      .wrap { padding: 36px 20px 56px; }
-      h1 { font-size: 26px; }
-      .deck-row { grid-template-columns: 1fr; gap: 14px; }
-      .deck-action { align-items: flex-start; flex-direction: row; align-items: center; }
+    @media (max-width: 860px) {
+      .wrap { padding: 40px 20px 64px; }
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -223,128 +151,69 @@
   <div class="wrap">
     <header>
       <div class="kicker">2026년 4분기 성과관리 세미나</div>
-      <h1>다중 관계사 비밀번호 자동화 운영 사례</h1>
+      <h1>다중 관계사 비밀번호 자동화<br>발표 슬라이드 3종</h1>
       <p class="lead">
-        세미나 발표주제 영역과 청중 구성에 맞춰 10분 분량의 슬라이드 3종을 준비했습니다.
-        발표 방향에 맞는 안을 선택해 바로 진행할 수 있습니다.
+        1인 10분(발표 7분 · 질의응답 3분) 기준으로 구성했습니다.<br>
+        발표 방향에 맞는 안을 클릭하면 바로 풀스크린 슬라이드가 열립니다.
       </p>
-      <div class="meta-line">
-        <span>발표시간 1인 10분 (발표 6~7분 · Q&amp;A 3분)</span>
-        <span>키보드 ← / → 이동 지원</span>
-        <span>발표 대본 · 10분 타이머 내장</span>
-      </div>
     </header>
 
-    <section class="deck-list" aria-label="발표안 목록">
-      <article class="deck-row">
-        <div class="deck-num">OPTION 01</div>
+    <main class="grid">
+      <a class="tile dark" href="./deck-1.html">
         <div>
-          <div class="deck-area">어려움 속 끝까지 완수한 사례</div>
-          <h2>한 명이 막혀도 수천 명은 멈추지 않게</h2>
+          <div class="t-area">01 · 어려움 속 끝까지 완수한 사례</div>
+          <h2>한 명이 막혀도<br>수천 명은 멈추지 않게</h2>
           <p>
-            6개 관계사 10개 이기종 DB 자동화 과정에서 겪은 연쇄 중단·상태 꼬임 문제를
-            생성과 발송의 비동기 분리, 무중단 격리 설계로 해결한 과정에 집중합니다.
+            6개 관계사 10개 이기종 DB 자동화 과정에서 겪은 중단 장애를
+            비동기 분리와 무중단 격리 설계로 돌파한 스토리.
           </p>
-          <ul class="points">
-            <li>동기식 한계 → 비동기 분리</li>
-            <li>법인·개인 단위 장애 격리</li>
-            <li>오프라인 시뮬레이터 사전 검증</li>
-          </ul>
         </div>
-        <div class="deck-action">
-          <a class="btn primary" href="./deck-1.html">1안 열기 →</a>
-          <span class="slide-meta">9장 · 발표 7분</span>
+        <div class="t-foot">
+          <span>9장 · 발표 7분</span>
+          <span class="t-arrow">열기 →</span>
         </div>
-      </article>
+      </a>
 
-      <article class="deck-row">
-        <div class="deck-num">OPTION 02</div>
+      <a class="tile" href="./deck-2.html">
         <div>
-          <div class="deck-area">작지만 이전보다 나아진 변화</div>
-          <h2>전체 발송 전 2명에게 먼저, 수 분 걸리던 엑셀을 수 초로</h2>
+          <div class="t-area">02 · 작지만 이전보다 나아진 변화</div>
+          <h2>전체 발송 전 2명에게 먼저,<br>수 분 엑셀을 수 초로</h2>
           <p>
-            비개발 부서도 바로 공감할 수 있도록, 현장의 불안과 반복 대기 시간을 줄인
-            세 가지 실무 개선과 시행착오(“다시 한다면 바꿀 점”) 중심으로 구성했습니다.
+            공지 2인 사전 테스트·문구 4차 축약, 고속 엑셀, 겸직자 묶음 발송 등
+            비개발 부서도 바로 공감하는 체감형 개선 사례.
           </p>
-          <ul class="points">
-            <li>2인 사전 테스트 · 카드 문구 4차 수정</li>
-            <li>결과 엑셀 수 분 → 수 초 단축</li>
-            <li>겸직자 1통 묶음 발송</li>
-          </ul>
         </div>
-        <div class="deck-action">
-          <a class="btn" href="./deck-2.html">2안 열기 →</a>
-          <span class="slide-meta">8장 · 발표 6.5분</span>
+        <div class="t-foot">
+          <span>8장 · 발표 6.5분</span>
+          <span class="t-arrow">열기 →</span>
         </div>
-      </article>
+      </a>
 
-      <article class="deck-row">
-        <div class="deck-num">OPTION 03</div>
+      <a class="tile" href="./deck-3.html">
         <div>
-          <div class="deck-area">가장 의미 있는 핵심 성과 (통합형)</div>
-          <h2>별도 서버 없이 다중 관계사 비밀번호 운영 완전 자동화</h2>
+          <div class="t-area">03 · 가장 의미 있는 핵심 성과</div>
+          <h2>별도 서버 없이 완성한<br>비밀번호 운영 완전 자동화</h2>
           <p>
-            당초 목표 대비 달성 결과(8개 운영 파이프라인·300+ 개선)와
-            아키텍처 전환, 현업 체감 개선, 2027년 과제까지 한 번에 정리한 종합안입니다.
+            목표 대비 달성 결과(8개 파이프라인·300+ 개선), 보안 경계,
+            비동기 구조와 2027년 과제까지 한 번에 담은 통합안.
           </p>
-          <ul class="points">
-            <li>목표 vs 달성 결과 요약</li>
-            <li>6개사 10개 DB 보안 경계</li>
-            <li>1안 + 2안 핵심 통합</li>
-          </ul>
         </div>
-        <div class="deck-action">
-          <a class="btn" href="./deck-3.html">3안 열기 →</a>
-          <span class="slide-meta">9장 · 발표 7분</span>
+        <div class="t-foot">
+          <span>9장 · 발표 7분</span>
+          <span class="t-arrow">열기 →</span>
         </div>
-      </article>
-    </section>
+      </a>
+    </main>
 
-    <section class="section">
-      <h3>선택 기준</h3>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:12%;">발표안</th>
-            <th style="width:30%;">어울리는 상황</th>
-            <th style="width:34%;">핵심 메시지</th>
-            <th style="width:24%;">주요 Q&amp;A 방향</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1안</td>
-            <td>문제 해결 과정과 구조 개선 스토리를 강조할 때</td>
-            <td>에러가 안 나는 코드보다, 에러가 나도 멈추지 않는 구조</td>
-            <td>장애 격리, 시뮬레이션 검증</td>
-          </tr>
-          <tr>
-            <td>2안</td>
-            <td>비개발 부서의 공감과 타 부서 확산을 끌어낼 때</td>
-            <td>작은 사전 테스트와 결과 확인 속도가 현장 신뢰를 바꾼다</td>
-            <td>문구 축약 기준, 공지 카드 재활용</td>
-          </tr>
-          <tr>
-            <td>3안</td>
-            <td>팀 대표 성과로 전체 그림과 결과를 종합 공유할 때</td>
-            <td>추가 서버 없이 2개월간 구축한 무중단 보안 운영 체계</td>
-            <td>관계사 기준 표준화, 2027 계획</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="section">
-      <h3>발표 조작 단축키</h3>
+    <footer class="foot-bar">
+      <span>풀스크린 발표 시 F 키 · PDF 인쇄 시 Ctrl+P</span>
       <div class="keys">
-        <span><kbd>←</kbd><kbd>→</kbd> 슬라이드 이동</span>
-        <span><kbd>N</kbd> 발표 대본</span>
-        <span><kbd>G</kbd> 전체 목차</span>
-        <span><kbd>T</kbd> 10분 타이머</span>
-        <span><kbd>F</kbd> 전체화면</span>
-        <span><kbd>Ctrl</kbd>+<kbd>P</kbd> PDF 인쇄</span>
+        <span><strong>← →</strong> 이동</span>
+        <span><strong>N</strong> 발표 대본</span>
+        <span><strong>G</strong> 전체 목차</span>
+        <span><strong>T</strong> 10분 타이머</span>
       </div>
-    </section>
+    </footer>
   </div>
 </body>
 </html>

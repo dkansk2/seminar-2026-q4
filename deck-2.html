@@ -4,406 +4,372 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>2안 · 전체 발송 전 2명에게 먼저, 수 분 걸리던 엑셀을 수 초로</title>
-  <link rel="stylesheet" href="./deck.css">
+  <title>2안 · 전체 발송 전 2명에게 먼저, 수 분 엑셀을 수 초로</title>
+  <link rel="stylesheet" href="./deck.css?v=3">
 </head>
 <body class="deck-body">
-  <header class="topbar">
-    <div class="topbar-left">
-      <a class="home-link" href="./index.html">← 목록</a>
-      <span class="topbar-sep">/</span>
-      <span class="topbar-title">2안 · 작지만 이전보다 나아진 변화</span>
-    </div>
-    <div class="topbar-right">
-      <button type="button" class="timer-pill" id="timerBtn" title="클릭: 시작/일시정지 · 더블클릭: 초기화">00:00 / 10:00</button>
-      <button type="button" class="ctrl-btn" id="notesBtn">대본 (N)</button>
-      <button type="button" class="ctrl-btn" id="overviewBtn">목차 (G)</button>
-      <button type="button" class="ctrl-btn" id="fsBtn">전체화면 (F)</button>
-    </div>
-  </header>
+  <main class="deck-stage">
 
-  <main class="stage-wrap">
-    <div class="deck-stage">
-
-      <!-- SLIDE 1: COVER -->
-      <section class="slide cover active">
-        <div class="cover-top">
-          <div class="cover-kicker">2026년 4분기 성과관리 세미나 · 작지만 이전보다 나아진 변화</div>
-          <h1>전체 발송 전 2명에게 먼저,<br>수 분 걸리던 엑셀을 수 초로</h1>
-          <p class="subtitle">
-            거창한 신기술보다 현장의 불안과 반복 수고를 확실히 줄여 준<br>
-            다중 관계사 비밀번호·공지 운영의 세 가지 작은 개선과 시행착오
-          </p>
+    <!-- SLIDE 1: COVER -->
+    <section class="slide stone active">
+      <div class="slide-inner cover-layout">
+        <div class="cover-head">
+          <span class="kicker">2026 Q4 성과관리 세미나 · 작지만 이전보다 나아진 변화</span>
+          <span>1인 10분 · 발표 6.5분 + Q&amp;A 3.5분</span>
         </div>
-        <div class="cover-bottom">
-          <div class="stat-strip">
-            <div class="stat-item">
-              <div class="val">2인 → 전 직원</div>
-              <div class="lbl">사전 테스트 후 4차 문구 축약</div>
-            </div>
-            <div class="stat-item">
-              <div class="val">수 분 → 수 초</div>
-              <div class="lbl">수천 명 결과 엑셀 추출 단축</div>
-            </div>
-            <div class="stat-item">
-              <div class="val">2통 → 1통</div>
-              <div class="lbl">겸직자 교차 법인 묶음 발송</div>
-            </div>
-            <div class="stat-item">
-              <div class="val">전 부서 적용</div>
-              <div class="lbl">공지·리포트 업무에 바로 쓰이는 습관</div>
-            </div>
+        <div class="cover-hero">
+          <h1>전체 발송 전 2명에게 먼저,<br>수 분 엑셀을 수 초로</h1>
+          <p>거창한 신기술보다 현장의 불안과 반복 대기 시간을 줄여 준<br>다중 관계사 비밀번호·공지 운영의 세 가지 작은 개선</p>
+        </div>
+        <div class="cover-stats">
+          <div class="cover-stat">
+            <div class="v">2인 → 전 직원</div>
+            <div class="l">사전 테스트 · 문구 4차 축약</div>
           </div>
-          <div class="cover-meta">
-            <span>발표 6.5분 + Q&amp;A 3.5분 (총 10분)</span>
-            <span>← / → 키로 이동 · N 키로 발표 대본 보기</span>
+          <div class="cover-stat">
+            <div class="v">수 분 → 수 초</div>
+            <div class="l">수천 명 결과 엑셀 즉시 추출</div>
+          </div>
+          <div class="cover-stat">
+            <div class="v">2통 → 1통</div>
+            <div class="l">겸직자 교차 법인 묶음 발송</div>
+          </div>
+          <div class="cover-stat">
+            <div class="v">전 부서 적용</div>
+            <div class="l">공지·취합 업무에 바로 활용</div>
           </div>
         </div>
-        <div class="speaker-note">안녕하세요. 오늘 저는 ‘작지만 이전보다 나아진 변화’ 주제로, 거창한 개발 이야기 대신 누구나 공감하실 만한 ‘현장의 불안과 수고를 줄인 세 가지 작은 개선’과 그 과정에서 겪은 시행착오를 공유드리려고 합니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">안녕하세요. 오늘 ‘작지만 이전보다 나아진 변화’ 주제로, 거창한 개발 이야기 대신 누구나 공감하실 만한 현장의 불안과 수고를 줄인 세 가지 작은 개선과 시행착오를 공유드리겠습니다.</div>
+    </section>
 
-      <!-- SLIDE 2: WHY SMALL CHANGES MATTERED -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">01 / 출발점</div>
-            <h2>전 직원 대상 업무에서 가장 크게 다가온 건 사소한 1%</h2>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 2: STARTING POINT -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">01 · 출발점</span>
+          <h2>전 직원 대상 업무에서 가장 아팠던 사소한 1%</h2>
         </div>
-        <div class="slide-body">
-          <div class="split-asymmetric">
+        <div class="s-body">
+          <div class="g-asym">
             <div>
-              <p class="thesis-big">
+              <p class="big-thesis">
                 수천 명에게 나가는 안내에선<br>
-                <span class="accent-text">작은 불편 하나가</span><br>
+                <span class="accent">작은 불편 하나가</span><br>
                 바로 현장 문의로 돌아옵니다.
               </p>
-              <p class="thesis-sub">
-                시스템을 처음부터 갈아엎기보다, 운영자와 직원이 매번 부딪히는 세 가지 불편을 작고 확실하게 고쳤습니다.
+              <p class="big-sub">
+                시스템을 갈아엎기 전에, 운영자와 직원이 매번 부딪히는 세 가지 지점부터 고쳤습니다.
               </p>
             </div>
             <div class="row-list">
               <div class="row-item">
-                <div class="row-idx">01</div>
-                <div class="row-content">
-                  <h3>발송 버튼을 누르기 전의 불안</h3>
-                  <p>수천 명에게 전체 공지를 한 번에 보낼 때, 문구가 길거나 헷갈리면 직후 문의가 쏟아질 부담이 컸습니다.</p>
+                <div class="row-num">01</div>
+                <div>
+                  <h3>발송 버튼 누르기 전의 불안</h3>
+                  <p>전체 공지 문구가 길거나 헷갈리면 발송 직후 문의가 쏟아질 부담이 컸습니다.</p>
                 </div>
               </div>
               <div class="row-item">
-                <div class="row-idx">02</div>
-                <div class="row-content">
-                  <h3>결과 확인에만 수 분 대기</h3>
-                  <p>발송 결과 엑셀을 뽑을 때마다 6개사 원천 DB를 전수 대조해 대기 시간이 길고, 누락 사유도 따로 뒤져야 했습니다.</p>
+                <div class="row-num">02</div>
+                <div>
+                  <h3>결과 엑셀 확인에만 수 분 대기</h3>
+                  <p>매번 6개사 원천 DB를 전수 대조해 대기 시간이 길고, 실패 사유도 따로 찾아야 했습니다.</p>
                 </div>
               </div>
               <div class="row-item">
-                <div class="row-idx">03</div>
-                <div class="row-content">
+                <div class="row-num">03</div>
+                <div>
                   <h3>겸직자 안내 누락</h3>
-                  <p>A사에는 연락처가 있고 B사에는 없는 겸직자의 경우, 한쪽 법인 비밀번호 안내가 빠지는 일이 생겼습니다.</p>
+                  <p>한 법인에만 연락처가 등록된 겸직자는 다른 법인 안내가 빠지는 일이 생겼습니다.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="speaker-note">6개 관계사 수천 명에게 나가는 비밀번호와 일정 안내는 조금만 삐끗해도 현장 문의로 바로 돌아오는 업무였습니다. 실제로 저희가 가장 답답했던 건 전체 공지 전의 불안함, 결과 엑셀 확인에 걸리는 긴 시간, 그리고 겸직자 안내 누락이었습니다. 오늘은 이 세 가지를 어떻게 바꿨는지 전후 사례로 보여드리겠습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">6개 관계사 수천 명에게 나가는 비밀번호와 일정 안내는 조금만 삐끗해도 현장 문의로 돌아왔습니다. 가장 답답했던 공지 전 불안, 느린 엑셀 확인, 겸직자 누락 세 가지를 어떻게 바꿨는지 보여드리겠습니다.</div>
+    </section>
 
-      <!-- SLIDE 3: CHANGE 1 - NOTICE CARD & 2-PERSON TEST -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">02 / 작은 변화 ①</div>
-            <h2>전체 공지 전 2인 테스트와 4단계 문구 다이어트</h2>
-            <p class="slide-lead">일정 조정 공지 당시 카드형 알림을 만들고, 팀장·담당자 2명에게 먼저 보내 모바일 가독성을 보며 4번 덜어냈습니다.</p>
-          </div>
-          <span class="time-chip">1.5분</span>
+    <!-- SLIDE 3: CHANGE 1 - PHONE NOTIFICATION BEFORE/AFTER -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">02 · 작은 변화 ①</span>
+          <h2>전체 공지 전 2인 테스트와 4단계 문구 다이어트</h2>
+          <p class="lead">일정 조정 공지 시 팀장·담당자 2명에게 먼저 보내 모바일 화면을 보며 읽을 줄을 절반 이하로 줄였습니다.</p>
         </div>
-        <div class="slide-body">
-          <div class="split-2">
-            <div class="msg-frame">
-              <div class="msg-bar"><span>BEFORE · 초안 카드</span><span>중복 문구 다수</span></div>
-              <div class="msg-body">
+        <div class="s-body">
+          <div class="g-2">
+            <div class="phone-card">
+              <div class="phone-label"><span>BEFORE · 초안</span><span>중복 문구 다수</span></div>
+              <div class="phone-bubble">
                 <strong>비밀번호 변경 일정 안내</strong>
-                <div class="strike">금일은 변경되지 않으며, 차주 예정일에 진행됩니다.</div>
-                <div class="msg-box">
-                  <span class="strike">금일 일정</span> &nbsp;|&nbsp; <span class="strike">미변경 (기존 비밀번호 유지)</span>
-                </div>
-                <div class="strike">안녕하세요. 변경 시점에 새 비밀번호를 별도 안내드리겠습니다.</div>
-                <div style="color:#8b95a1;font-size:12.5px;">
+                <div class="del">금일은 변경되지 않으며, 차주 예정일에 진행됩니다.</div>
+                <div class="phone-pill"><span class="del">금일 일정</span> &nbsp;|&nbsp; <span class="del">미변경 (기존 비밀번호 유지)</span></div>
+                <div class="del">안녕하세요. 변경 시점에 새 비밀번호를 별도 안내드리겠습니다.</div>
+                <div style="color:#8a92a0;font-size:13.5px;">
                   1. 기존 비밀번호로 정상 로그인해 주세요.<br>
-                  <span class="strike">2. 변경 당일 별도 메신저 안내 예정...</span><br>
-                  <span class="strike">3. 문의 사항은 담당 부서로...</span>
+                  <span class="del">2. 변경 당일 별도 메신저 안내 예정...</span><br>
+                  <span class="del">3. 문의 사항은 담당 부서로...</span>
                 </div>
               </div>
             </div>
-
-            <div class="msg-frame after">
-              <div class="msg-bar"><span>AFTER · 2인 테스트 후 4차 수정본</span><span>핵심만 유지</span></div>
-              <div class="msg-body">
+            <div class="phone-card after">
+              <div class="phone-label"><span>AFTER · 4차 수정본</span><span>모바일 3초 가독성</span></div>
+              <div class="phone-bubble">
                 <strong>비밀번호 변경 일정 안내</strong>
-                <div class="msg-box">
-                  기존 비밀번호 유지 · 다음 변경 예정일 안내
-                </div>
-                <div style="font-size:13.5px;color:#4e5968;">
-                  <strong style="color:#191f28;">안내 사항</strong><br>
+                <div class="phone-pill">기존 비밀번호 유지 · 다음 변경 예정일 안내</div>
+                <div style="font-size:14.5px;color:#525866;">
+                  <strong style="color:#14161a;">안내 사항</strong><br>
                   · 기존 비밀번호로 정상 로그인해 주세요.
                 </div>
-                <div style="padding-top:8px;border-top:1px solid #e5e8eb;font-size:12.5px;color:#3182f6;font-weight:600;">
-                  2인 사전 발송으로 모바일 화면 확인 후 전사 발송 완료
-                </div>
               </div>
+              <div style="font-size:13.5px;font-weight:600;color:#1648ce;">2인 사전 테스트 발송으로 확인 후 전사 발송 → 혼선 문의 해소</div>
             </div>
           </div>
-          <div class="footnote">
-            읽어야 할 줄을 절반 이하로 줄이자 모바일 알림창에서 <strong>3초 만에 핵심(기존 비번 유지 + 다음 예정일)</strong>이 전달되었고, 전사 발송 후 혼선 문의가 크게 줄었습니다.
-          </div>
         </div>
-        <div class="speaker-note">첫 번째 변화는 일정 변경 공지 사례입니다. 별도 카드형 공지 기능을 만들고 팀장님과 저 2명에게 먼저 테스트 발송을 해봤습니다. 직접 핸드폰으로 받아 보니 중복 문구가 눈에 바로 띄어서, 부제 삭제, 두 줄 박스를 ‘기존 비밀번호 유지’ 한 줄로 통합, 인사말 중복 제거, 안내 사항도 핵심 1번만 남기는 식으로 4번을 바로 다듬어 보냈습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">첫 번째 변화는 일정 변경 공지입니다. 카드형 알림을 만들어 팀장님과 저 두 명에게 먼저 보내 봤더니 중복 문구가 눈에 바로 띄었습니다. 부제 삭제, 두 줄 박스를 ‘기존 비밀번호 유지’ 한 줄로 통합, 안내 사항도 핵심 1번만 남기는 식으로 4번 다듬어 보냈습니다.</div>
+    </section>
 
-      <!-- SLIDE 4: CHANGE 2 - FAST XLSX (Hero Metric + Split) -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">03 / 작은 변화 ②</div>
-            <h2>수천 명 결과 엑셀 추출 속도 개선</h2>
-            <p class="slide-lead">매번 원천 DB 해시를 전수 대조하던 무거운 추출에서, 평상시 확인용 ‘고속 엑셀’을 분리했습니다.</p>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 4: CHANGE 2 - FAST EXCEL (DARK IMPACT SLIDE WITH BAR CHART!) -->
+    <section class="slide dark">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">03 · 작은 변화 ②</span>
+          <h2>수천 명 결과 엑셀 추출 시간을 수 초로 줄였습니다</h2>
+          <p class="lead">평상시 확인용 ‘고속 엑셀’과 원천 대조용 ‘정밀 엑셀’을 분리하고, 실패 사유를 자동 기입했습니다.</p>
         </div>
-        <div class="slide-body">
-          <div class="split-asymmetric">
-            <div class="hero-metric">
-              <div class="big-num">수 분 → <span>수 초</span></div>
-              <div class="big-cap">
-                원천 DB 부하 없이 로컬 보관 기록만으로<br>
+        <div class="s-body">
+          <div class="g-asym">
+            <div>
+              <div class="big-metric" style="color:#ffffff;">수 분 → <span class="accent">수 초</span></div>
+              <p class="big-sub" style="margin-top:24px;">
+                로컬 보관 기록만 읽어 원천 DB 부하 없이<br>
                 법인별 · 관리자 · 예외 그룹 엑셀을 즉시 생성합니다.
+              </p>
+              <div class="bar-compare" style="margin-top:30px;">
+                <div class="bar-row">
+                  <div class="bar-meta"><span style="color:#a3aab8;">Before · 원천 DB 해시 전수 대조</span><span style="color:#a3aab8;">수 분 소요</span></div>
+                  <div class="bar-track"><div class="bar-fill-old"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta"><span style="color:#ffffff;">After · 고속 엑셀 (로컬 보관소 기준)</span><span class="accent">수 초 완료</span></div>
+                  <div class="bar-track"><div class="bar-fill-new"></div></div>
+                </div>
               </div>
             </div>
             <div class="row-list">
               <div class="row-item">
-                <div class="row-idx">01</div>
-                <div class="row-content">
+                <div class="row-num">01</div>
+                <div>
                   <h3>용도별 2종 분리</h3>
-                  <p>직후 빠른 확인은 <strong>고속 엑셀(수 초)</strong>, 며칠 뒤 원천 일치 여부 대조가 필요할 때만 <strong>정밀 엑셀</strong>을 선택 실행합니다.</p>
+                  <p>직후 확인은 고속 엑셀, 며칠 뒤 원천 일치 검증이 필요할 때만 정밀 엑셀을 실행합니다.</p>
                 </div>
               </div>
               <div class="row-item">
-                <div class="row-idx">02</div>
-                <div class="row-content">
-                  <h3>미발송 사유 코드 자동 기입</h3>
-                  <p>SSO 미등록, 사번 중복, 메신저 오류 원인이 엑셀 컬럼에 바로 찍혀 로그를 뒤질 필요가 없어졌습니다.</p>
+                <div class="row-num">02</div>
+                <div>
+                  <h3>미발송 사유 자동 기입</h3>
+                  <p>SSO 미등록, 사번 중복, 메신저 오류 사유가 엑셀 컬럼에 바로 표시됩니다.</p>
                 </div>
               </div>
               <div class="row-item">
-                <div class="row-idx">03</div>
-                <div class="row-content">
+                <div class="row-num">03</div>
+                <div>
                   <h3>사번 앞자리 0 깨짐 방지</h3>
-                  <p>모든 셀을 텍스트 형식으로 기록해 엑셀 자동 변환과 수식 실행을 원천 차단했습니다.</p>
+                  <p>전 셀 텍스트 포맷 적용으로 자동 변환과 수식 실행을 원천 차단했습니다.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="speaker-note">두 번째 변화는 결과 엑셀입니다. 예전에는 발송 직후 결과만 확인하려 해도 매번 6개사 원천 DB 해시까지 대조하느라 몇 분씩 기다려야 했습니다. 그래서 평상시 확인용 고속 엑셀과 정밀 검증용 엑셀로 나눴습니다. 고속 엑셀은 몇 초 만에 수천 명 파일을 뽑아주고, 누가 왜 못 받았는지 사유 코드까지 자동으로 기입해 줍니다. 사번 앞자리 0이 깨지는 사소한 불편도 함께 없앴습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">두 번째는 결과 엑셀입니다. 예전에는 결과만 빨리 보고 싶어도 매번 6개사 원천 DB 해시를 전수 대조해 몇 분씩 기다려야 했습니다. 평상시 고속 엑셀을 분리한 뒤 수 초 만에 파일을 뽑고 미발송 사유까지 자동 기입되도록 바꿨습니다.</div>
+    </section>
 
-      <!-- SLIDE 5: CHANGE 3 - CROSS-COMPANY DEDUP -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">04 / 작은 변화 ③</div>
-            <h2>겸직자 누락 방지 — 동일 사번 1통 묶음 발송</h2>
-            <p class="slide-lead">법인별 연락처 누락 때문에 한쪽 안내만 받던 겸직자를 안전하게 자동 보완했습니다.</p>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 5: CHANGE 3 - CROSS-COMPANY DEDUP -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">04 · 작은 변화 ③</span>
+          <h2>겸직자 누락 방지 — 동일 사번 1통 묶음 발송</h2>
         </div>
-        <div class="slide-body">
-          <div class="diagram">
-            <div class="diagram-row cols-3-flow">
-              <div class="d-node">
-                <div class="d-step">A사 계정</div>
-                <div class="d-title">연락처 등록됨</div>
-                <div class="d-sub">메신저 수신 ID 확보</div>
-              </div>
-              <div class="d-arrow">+</div>
-              <div class="d-node subtle">
-                <div class="d-step">B사 계정 (사번 동일)</div>
-                <div class="d-title">연락처 미등록</div>
-                <div class="d-sub">기존에는 발송 누락</div>
-              </div>
-              <div class="d-arrow">→</div>
-              <div class="d-node focus">
-                <div class="d-step">교차 법인 매칭</div>
-                <div class="d-title">1통 카드로 묶어 발송</div>
-                <div class="d-sub">고유 ID가 정확히 1개일 때만 안전 매칭</div>
-              </div>
-            </div>
-          </div>
+        <div class="s-body">
+          <div class="svg-stage">
+            <svg viewBox="0 0 1080 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="겸직자 교차 법인 1통 묶음 발송">
+              <rect x="0" y="18" width="290" height="120" rx="14" fill="#F4F5F7"/>
+              <text x="26" y="54" fill="#8A92A0" font-size="12" font-weight="700">A사 계정</text>
+              <text x="26" y="84" fill="#14161A" font-size="19" font-weight="800">연락처 등록됨</text>
+              <text x="26" y="110" fill="#525866" font-size="14">메신저 고유 수신 ID 확보</text>
 
-          <div class="split-2 divided">
-            <div>
-              <div class="rule-num">BEFORE</div>
-              <p style="margin:0;font-size:15px;line-height:1.65;color:#4e5968;">
-                겸직자가 한 법인 알림은 받고 다른 법인은 못 받아, 결국 담당자가 엑셀에서 찾아 수동으로 개별 전달해야 했습니다.
-              </p>
+              <text x="328" y="86" fill="#8A92A0" font-size="24" font-weight="700">+</text>
+
+              <rect x="372" y="18" width="290" height="120" rx="14" fill="#F4F5F7"/>
+              <text x="398" y="54" fill="#8A92A0" font-size="12" font-weight="700">B사 계정 (사번 동일)</text>
+              <text x="398" y="84" fill="#14161A" font-size="19" font-weight="800">연락처 미등록</text>
+              <text x="398" y="110" fill="#525866" font-size="14">기존에는 발송 누락 발생</text>
+
+              <path d="M684 78H724M724 78L716 71M724 78L716 85" stroke="#1648CE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="744" y="18" width="336" height="120" rx="14" fill="#EEF3FF"/>
+              <text x="770" y="54" fill="#1648CE" font-size="12" font-weight="700">교차 법인 매칭</text>
+              <text x="770" y="84" fill="#14161A" font-size="19" font-weight="800">두 법인 비번 1통 묶음 발송</text>
+              <text x="770" y="110" fill="#525866" font-size="14">고유 ID 1개 확정 시만 적용 · 모호 시 격리</text>
+            </svg>
+          </div>
+          <div class="g-2">
+            <div class="bento">
+              <span class="b-tag muted">BEFORE</span>
+              <h3>담당자가 엑셀에서 수동 전달</h3>
+              <p>겸직자가 한 법인 알림만 받고 다른 법인은 빠져, 결국 수동으로 찾아 개별 안내해야 했습니다.</p>
             </div>
-            <div>
-              <div class="rule-num">AFTER</div>
-              <p style="margin:0;font-size:15px;line-height:1.65;color:#191f28;">
-                같은 실행 내 확보된 고유 수신 ID가 <strong>정확히 1개일 때만</strong> 두 법인 비밀번호를 1통으로 합쳐 발송하고, 중복·모호한 사번은 오발송 방지를 위해 자동 격리합니다.
-              </p>
+            <div class="bento tint">
+              <span class="b-tag">AFTER</span>
+              <h3>안전 조건 하에 자동 통합</h3>
+              <p>고유 수신 ID가 정확히 1개일 때만 합쳐 보내고, 중복·모호한 사번은 오발송 방지를 위해 자동 격리합니다.</p>
             </div>
           </div>
         </div>
-        <div class="speaker-note">세 번째 작은 변화는 겸직자 안내입니다. A사 DB에는 연락처가 있는데 B사에는 비어 있는 겸직자분들이 기존에는 한쪽 안내가 빠졌습니다. 이제는 같은 사번으로 고유한 메신저 ID가 정확히 하나 확정될 때만 두 법인 비밀번호를 1통의 카드로 묶어 보내고, 조금이라도 애매하면 오발송을 막기 위해 자동으로 격리합니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">세 번째 변화는 겸직자 안내입니다. 한 법인에만 연락처가 있어 다른 법인 안내가 빠지던 분들을 동일 사번 기준 고유 ID가 1개 확정될 때만 1통으로 묶어 보내도록 보완했습니다.</div>
+    </section>
 
-      <!-- SLIDE 6: FAILURES & LESSONS -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">05 / 시행착오 돌아보기</div>
-            <h2>기대만큼 안 됐던 시도와 다시 한다면 바꿀 점</h2>
-            <p class="slide-lead">잘된 결과만큼 실제로 헷갈리고 돌아갔던 두 번의 시행착오가 가장 큰 교훈이 되었습니다.</p>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 6: FAILURES & LESSONS -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">05 · 시행착오 돌아보기</span>
+          <h2>기대만큼 안 됐던 시도와 다시 한다면 바꿀 점</h2>
         </div>
-        <div class="slide-body">
-          <div class="split-2 divided">
-            <div>
-              <div class="rule-num">시행착오 01</div>
-              <h3 style="margin:0 0 12px;font-size:18px;">정기 스케줄 기준 브랜치 혼선</h3>
-              <ul class="clean-list">
-                <li><strong>겪은 일</strong> — 정기 실행을 임시 중지하려 할 때 기본 브랜치를 잘못 추정했다가, 실제 스케줄이 작업 브랜치에서 돌고 있음을 뒤늦게 확인</li>
-                <li><strong>다시 한다면</strong> — 설정 변경 전 저장소 기본 설정과 <strong>직전 실제 실행 이력을 체크리스트 1번</strong>으로 먼저 확인</li>
+        <div class="s-body">
+          <div class="g-2">
+            <div class="bento">
+              <span class="b-tag muted">시행착오 01</span>
+              <h3>정기 스케줄 기준 브랜치 혼선</h3>
+              <ul class="pts">
+                <li><strong>겪은 일</strong> — 기본 브랜치를 잘못 추정했다가, 실제 스케줄이 작업 브랜치에서 돌고 있음을 뒤늦게 확인</li>
+                <li><strong>다시 한다면</strong> — 설정 변경 전 <strong>직전 실제 실행 이력 확인</strong>을 체크리스트 1번에 고정</li>
               </ul>
             </div>
-            <div>
-              <div class="rule-num">시행착오 02</div>
-              <h3 style="margin:0 0 12px;font-size:18px;">정확함에 집착해 무거웠던 첫 설계</h3>
-              <ul class="clean-list">
-                <li><strong>겪은 일</strong> — 모든 검증을 매번 실시간 전수 대조하려다 보니 재발송도, 엑셀도 느리고 장애에 취약해짐</li>
-                <li><strong>다시 한다면</strong> — 처음부터 <strong>빠른 확인 / 정밀 검증</strong>과 <strong>생성 / 발송</strong>을 분리해 가볍게 설계</li>
+            <div class="bento">
+              <span class="b-tag muted">시행착오 02</span>
+              <h3>정확함에 집착해 무거웠던 첫 설계</h3>
+              <ul class="pts">
+                <li><strong>겪은 일</strong> — 매번 원천 전수 대조를 묶어 두니 재발송도, 엑셀도 느리고 장애에 취약해짐</li>
+                <li><strong>다시 한다면</strong> — 처음부터 <strong>빠른 확인 / 정밀 검증</strong>과 <strong>생성 / 발송</strong>을 분리 설계</li>
               </ul>
             </div>
           </div>
-          <div class="footnote">
-            실제 운영에서 생기는 실수는 기술 부족보다 <strong>“당연히 이럴 것이다”라는 가정</strong>에서 나옵니다. 직전 이력 확인과 소수 사전 테스트가 가장 확실한 예방책이었습니다.
+          <div class="slide-foot">
+            <span>운영 실수는 기술 부족보다 “당연히 이럴 것이다”라는 가정에서 시작된다는 점을 배웠습니다.</span>
+            <span>Lessons Learned</span>
           </div>
         </div>
-        <div class="speaker-note">시행착오도 솔직히 나누고 싶습니다. 첫째, 정기 스케줄을 중지할 때 기본 브랜치를 당연히 기본값일 거라 생각했다가 실제 작업 브랜치에서 돌고 있던 걸 뒤늦게 확인한 적이 있습니다. 다시 한다면 설정 수정 전 직전 실제 실행 이력부터 확인하는 습관을 먼저 둘 것입니다. 둘째, 처음엔 무조건 매번 원천 전수 대조를 해야 안전하다고 생각했지만 오히려 무거워졌고, 빠른 확인과 정밀 검증을 나눈 뒤 더 안정적으로 운영할 수 있었습니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">시행착오도 솔직히 나눕니다. 정기 스케줄 중지 시 기준 브랜치를 가정했다가 실제 실행 이력에서 차이를 발견한 경험, 그리고 처음에 모든 걸 실시간 전수 대조로 묶어 무거워졌던 경험이 가장 큰 교훈이었습니다.</div>
+    </section>
 
-      <!-- SLIDE 7: CROSS-TEAM APPLY -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">06 / 전후 비교 &amp; 타 부서 적용</div>
-            <h2>개발이 아니어도 바로 써먹을 수 있는 세 가지 습관</h2>
-          </div>
-          <span class="time-chip">1분</span>
+    <!-- SLIDE 7: CROSS-TEAM APPLY -->
+    <section class="slide">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">06 · 타 부서 적용</span>
+          <h2>개발 코드가 아니어도 바로 쓸 수 있는 세 가지 습관</h2>
         </div>
-        <div class="slide-body">
-          <table class="ed-table">
+        <div class="s-body">
+          <table class="ppt-table">
             <thead>
               <tr>
-                <th style="width:24%;">작은 개선</th>
-                <th style="width:36%;">우리 업무의 변화</th>
+                <th style="width:24%;">개선 습관</th>
+                <th style="width:36%;">우리 업무 변화</th>
                 <th style="width:40%;">타 부서 업무 적용 예시</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="col-key">2인 사전 테스트 &amp; 축약</td>
+                <td>2인 사전 테스트 · 축약</td>
                 <td>전사 공지 불안 해소 · 모바일 3초 가독성</td>
-                <td class="col-after">설문·교육·행사 공지 전 <strong>모바일 기준 2인 테스트 → 문구 30% 덜어내기</strong></td>
+                <td class="hi">교육·설문·행사 공지 전 <strong>2인 모바일 테스트 → 문구 30% 덜어내기</strong></td>
               </tr>
               <tr>
-                <td class="col-key">빠른 확인 / 정밀 검증 분리</td>
-                <td>결과 엑셀 수 분 → 수 초 · 실패 사유 자동 표기</td>
-                <td class="col-after">즉시 공유용 요약표와 정기 원천 대조를 분리해 <strong>반복 대기 시간 축소</strong></td>
+                <td>빠른 확인 / 정밀 검증 분리</td>
+                <td>결과 엑셀 수 분 → 수 초 · 실패 사유 표기</td>
+                <td class="hi">즉시 공유 요약표와 정기 원천 대조를 분리해 <strong>반복 대기 축소</strong></td>
               </tr>
               <tr>
-                <td class="col-key">예외 자동 묶음 · 격리</td>
+                <td>예외 자동 묶음 · 격리</td>
                 <td>겸직자 누락 해소 · 모호한 건 오발송 차단</td>
-                <td class="col-after">부서·법인 겸직자 대상 취합·안내 시 <strong>고유 기준 1개로 통합 발송</strong></td>
+                <td class="hi">부서·법인 겸직자 안내·취합 시 <strong>고유 기준 1개로 통합 발송</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div class="speaker-note">이 세 가지는 개발팀만의 이야기가 아닙니다. 전사 공지나 교육 안내를 나가기 전에 2명에게 먼저 모바일로 보내 보고 문구를 30%만 줄여도 문의가 확 줄어듭니다. 또 빠른 확인용 요약 자료와 정밀 검증용 자료를 분리하는 방식 역시 반복 대기 시간을 크게 줄여 줍니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">이 세 가지 습관은 개발팀뿐 아니라 전사 공지, 교육 안내, 정기 취합을 하는 모든 부서에서 바로 써볼 수 있는 운영 방식입니다.</div>
+    </section>
 
-      <!-- SLIDE 8: 2027 & Q&A -->
-      <section class="slide">
-        <div class="slide-head">
-          <div>
-            <div class="section-label">07 / 2027년 첫 시도 &amp; Q&amp;A</div>
-            <h2>내년 가장 먼저 시도할 1가지 · 질문해 주세요</h2>
-          </div>
-          <span class="time-chip">Q&amp;A 3.5분</span>
+    <!-- SLIDE 8: 2027 & Q&A -->
+    <section class="slide stone">
+      <div class="slide-inner">
+        <div class="s-head">
+          <span class="sec-idx">07 · 2027년 첫 시도 &amp; Q&amp;A</span>
+          <h2>내년 가장 먼저 시도할 1가지 · 질문해 주세요</h2>
         </div>
-        <div class="slide-body">
-          <div class="accent-panel">
-            <h3>2027년 가장 먼저 시도할 일</h3>
-            <p>
-              <strong>타 부서도 재활용할 수 있는 ‘사내 메신저 카드 공지 + 2인 사전 테스트’ 템플릿 표준화</strong><br>
-              교육·행사·제도 안내처럼 전 직원에게 깔끔하게 전달해야 하는 공지에 테스트 발송 → 문구 확정 → 안전 전사 발송 흐름을 쉽게 붙일 수 있도록 확장하겠습니다.
-            </p>
+        <div class="s-body">
+          <div class="bento solid">
+            <span class="b-tag">2027 FIRST STEP</span>
+            <h3>타 부서도 재활용할 수 있는 ‘카드형 공지 + 2인 사전 테스트’ 템플릿 표준화</h3>
+            <p>전 직원에게 깔끔하게 전달해야 하는 교육·행사·제도 안내에도 테스트 발송 → 문구 확정 → 전사 발송 흐름을 쉽게 붙일 수 있도록 확장하겠습니다.</p>
           </div>
-          <div class="split-2 divided">
-            <div>
-              <div class="rule-num">타 부서께 여쭤보고 싶은 점</div>
-              <ul class="clean-list">
-                <li>전사 안내나 반복 취합 업무 중 “발송 전에 미리 테스트해 보고 싶다”고 느끼신 적이 있으신가요?</li>
-                <li>메신저 알림 카드에서 가장 먼저 눈에 들어왔으면 하는 정보는 무엇인가요?</li>
-              </ul>
+          <div class="g-2">
+            <div class="bento">
+              <span class="b-tag">타 부서께 여쭙고 싶은 점</span>
+              <p>전사 안내나 반복 취합 업무 중 “발송 전에 미리 테스트해 보고 싶다”고 느끼신 업무가 있으신가요?</p>
             </div>
-            <div>
-              <div class="rule-num">편하게 질문해 주세요</div>
-              <ul class="clean-list">
-                <li>공지 카드 문구를 줄일 때 실제 현장 반응</li>
-                <li>엑셀 고속 추출과 미발송 사유 코드 활용 방식</li>
-                <li>시행착오 과정에서 가장 어려웠던 지점</li>
-              </ul>
+            <div class="bento">
+              <span class="b-tag">무엇이든 질문해 주세요</span>
+              <p>공지 문구 축약 기준, 고속 엑셀 사유 코드, 시행착오 에피소드 등 편하게 나눠 주세요.</p>
             </div>
           </div>
         </div>
-        <div class="speaker-note">2027년에 가장 먼저 시도해 보고 싶은 한 가지는, 이번에 만든 사내 메신저 카드 공지와 2인 사전 테스트 방식을 타 부서에서도 교육·행사 안내에 재활용할 수 있게 템플릿으로 열어 두는 것입니다. 각 팀에서도 비슷하게 불편하셨던 점이 있으시면 편하게 의견과 질문 부탁드립니다. 감사합니다.</div>
-      </section>
+      </div>
+      <div class="speaker-note">2027년에 가장 먼저 시도할 일은 이번에 만든 카드형 공지와 2인 사전 테스트 흐름을 타 부서도 쓸 수 있게 템플릿으로 여는 것입니다. 편하게 의견과 질문 부탁드립니다. 감사합니다.</div>
+    </section>
 
-    </div>
   </main>
 
   <aside class="notes-panel" id="notesPanel" aria-live="polite">
-    <div class="notes-label">발표자 대본 (N 키로 닫기)</div>
+    <div class="notes-label">발표자 대본 (N 닫기)</div>
     <p class="notes-text" id="notesText"></p>
   </aside>
 
-  <footer class="bottombar">
-    <div class="nav-group">
-      <button type="button" class="ctrl-btn" id="prevBtn">← 이전</button>
-      <span class="slide-counter" id="slideCounter">01 / 08</span>
-      <button type="button" class="ctrl-btn" id="nextBtn">다음 →</button>
-    </div>
-    <div class="progress-track" id="progressTrack" title="클릭하여 슬라이드 이동">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-    <span class="shortcut-hint">←/→ 이동 · N 대본 · G 목차 · T 타이머</span>
-  </footer>
+  <nav class="floating-nav" aria-label="슬라이드 조작">
+    <a class="f-btn" href="./index.html">목록</a>
+    <span class="f-sep"></span>
+    <button type="button" class="f-btn" id="prevBtn">←</button>
+    <span class="f-counter" id="slideCounter">01 / 08</span>
+    <button type="button" class="f-btn" id="nextBtn">→</button>
+    <span class="f-sep"></span>
+    <button type="button" class="f-btn f-timer" id="timerBtn" title="클릭 시작/정지 · 더블클릭 초기화">00:00</button>
+    <button type="button" class="f-btn" id="notesBtn" title="단축키 N">대본</button>
+    <button type="button" class="f-btn" id="overviewBtn" title="단축키 G">목차</button>
+    <button type="button" class="f-btn" id="fsBtn" title="단축키 F">전체</button>
+  </nav>
+
+  <div class="edge-progress" id="progressTrack" title="클릭하여 이동">
+    <div class="edge-progress-fill" id="progressFill"></div>
+  </div>
 
   <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
     <div class="overview-head">
       <h2>2안 · 전체 슬라이드 목차 (8장)</h2>
-      <button type="button" class="ctrl-btn" id="closeOverviewBtn">닫기 (ESC)</button>
+      <button type="button" class="ov-close" id="closeOverviewBtn">닫기 (ESC)</button>
     </div>
     <div class="overview-grid" id="overviewGrid"></div>
   </div>
 
-  <script src="./deck.js"></script>
+  <script src="./deck.js?v=3"></script>
 </body>
 </html>

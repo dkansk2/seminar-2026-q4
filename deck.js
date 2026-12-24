@@ -34,8 +34,7 @@
     if (!timerBtn) return;
     var mins = Math.floor(timerSeconds / 60);
     var secs = timerSeconds % 60;
-    var prefix = timerRunning ? "진행 " : "";
-    timerBtn.textContent = prefix + pad2(mins) + ":" + pad2(secs) + " / 10:00";
+    timerBtn.textContent = pad2(mins) + ":" + pad2(secs);
     timerBtn.classList.remove("warn", "over");
     if (timerSeconds >= 600) {
       timerBtn.classList.add("over");
@@ -72,11 +71,6 @@
     return h ? h.textContent.trim() : "슬라이드 " + (idx + 1);
   }
 
-  function getSlideTime(slide) {
-    var chip = slide.querySelector(".time-chip");
-    return chip ? chip.textContent.trim() : "";
-  }
-
   function updateNotes() {
     if (!notesText) return;
     var noteEl = slides[current].querySelector(".speaker-note");
@@ -103,15 +97,8 @@
       titleDiv.className = "ov-title";
       titleDiv.textContent = getSlideTitle(slide, idx);
 
-      var timeText = getSlideTime(slide);
       btn.appendChild(numDiv);
       btn.appendChild(titleDiv);
-      if (timeText) {
-        var timeDiv = document.createElement("div");
-        timeDiv.className = "ov-time";
-        timeDiv.textContent = timeText;
-        btn.appendChild(timeDiv);
-      }
 
       btn.addEventListener("click", function () {
         goTo(idx);
