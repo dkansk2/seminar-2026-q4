@@ -22,7 +22,6 @@
   var fsBtn = document.getElementById("fsBtn");
   var timerBtn = document.getElementById("timerBtn");
 
-  // 10-minute presentation timer (7m talk + 3m Q&A)
   var timerRunning = false;
   var timerSeconds = 0;
   var timerHandle = null;
@@ -35,7 +34,8 @@
     if (!timerBtn) return;
     var mins = Math.floor(timerSeconds / 60);
     var secs = timerSeconds % 60;
-    timerBtn.textContent = (timerRunning ? "⏸ " : "⏱ ") + pad2(mins) + ":" + pad2(secs) + " / 10:00";
+    var prefix = timerRunning ? "진행 " : "";
+    timerBtn.textContent = prefix + pad2(mins) + ":" + pad2(secs) + " / 10:00";
     timerBtn.classList.remove("warn", "over");
     if (timerSeconds >= 600) {
       timerBtn.classList.add("over");
@@ -82,7 +82,7 @@
     var noteEl = slides[current].querySelector(".speaker-note");
     notesText.textContent = noteEl
       ? noteEl.textContent.trim()
-      : "이 슬라이드에 등록된 발표 대본이 없습니다.";
+      : "등록된 발표 대본이 없습니다.";
   }
 
   function buildOverview() {
@@ -97,7 +97,7 @@
 
       var numDiv = document.createElement("div");
       numDiv.className = "ov-num";
-      numDiv.textContent = "SLIDE " + pad2(idx + 1);
+      numDiv.textContent = pad2(idx + 1);
 
       var titleDiv = document.createElement("div");
       titleDiv.className = "ov-title";
@@ -146,7 +146,7 @@
     try {
       history.replaceState(null, "", "#slide-" + (current + 1));
     } catch (e) {
-      // Ignore history errors on restricted origins
+      // Ignore history errors
     }
   }
 
@@ -175,7 +175,6 @@
     }
   }
 
-  // Event bindings
   if (prevBtn) prevBtn.addEventListener("click", function () { goTo(current - 1); });
   if (nextBtn) nextBtn.addEventListener("click", function () { goTo(current + 1); });
   if (notesBtn) notesBtn.addEventListener("click", function () { toggleNotes(); });
@@ -236,7 +235,6 @@
     }
   });
 
-  // Touch swipe navigation
   var touchStartX = null;
   document.addEventListener("touchstart", function (e) {
     if (e.touches && e.touches.length === 1) {
@@ -253,7 +251,6 @@
     }
   }, { passive: true });
 
-  // Initial slide from hash
   var initial = 0;
   var m = /^#slide-(\d+)$/.exec(window.location.hash || "");
   if (m) {
