@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>2026 4분기 성과관리 세미나 · 발표안 3종</title>
+  <title>2026 4분기 성과관리 세미나 · 발표 슬라이드</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
@@ -30,43 +30,114 @@
     .wrap {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 72px 32px 96px;
+      padding: 64px 32px 88px;
     }
     header {
-      margin-bottom: 52px;
+      margin-bottom: 36px;
     }
     .kicker {
       font-size: 13.5px;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     h1 {
       margin: 0;
-      font-size: clamp(32px, 4vw, 46px);
+      font-size: clamp(30px, 3.8vw, 44px);
       line-height: 1.2;
       font-weight: 800;
       letter-spacing: -0.035em;
     }
     .lead {
-      margin: 16px 0 0;
-      font-size: 17px;
+      margin: 14px 0 0;
+      font-size: 16.5px;
       line-height: 1.6;
       color: var(--body);
-      max-width: 600px;
+      max-width: 680px;
     }
+
+    /* Hero card for Final Integrated Dual-4K Presentation */
+    .hero-deck {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 28px;
+      align-items: center;
+      padding: 36px 38px;
+      border-radius: 18px;
+      background: #121418;
+      color: #f7f8fa;
+      text-decoration: none;
+      margin-bottom: 32px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .hero-deck:hover {
+      background: #191c23;
+      transform: translateY(-2px);
+    }
+    .hero-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6da0ff;
+      margin-bottom: 12px;
+    }
+    .hero-deck h2 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      line-height: 1.28;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hero-deck p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #aeb5c4;
+    }
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .hero-specs {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-size: 13px;
+      color: #a3aab8;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .sub-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
     .tile {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 28px;
-      padding: 32px 28px;
-      border-radius: 16px;
+      gap: 22px;
+      padding: 26px 24px;
+      border-radius: 14px;
       background: var(--bento);
       text-decoration: none;
       color: inherit;
@@ -74,75 +145,55 @@
     }
     .tile:hover {
       background: var(--bento-hover);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
-    .tile.dark {
-      background: #121418;
-      color: #f7f8fa;
-    }
-    .tile.dark:hover {
-      background: #1a1d24;
-    }
-    .tile.dark .t-area { color: #6da0ff; }
-    .tile.dark p { color: #a3aab8; }
-    .tile.dark .t-foot { border-top-color: #272b35; color: #a3aab8; }
-    .tile.dark .t-arrow { color: #ffffff; }
-
     .t-area {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
-    .tile h2 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      line-height: 1.32;
+    .tile h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      line-height: 1.35;
       font-weight: 800;
-      letter-spacing: -0.025em;
     }
     .tile p {
       margin: 0;
-      font-size: 14.5px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.55;
       color: var(--body);
     }
     .t-foot {
-      padding-top: 18px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
     }
-    .t-arrow {
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .t-arrow { font-weight: 700; color: var(--ink); }
+
     .foot-bar {
-      margin-top: 48px;
-      padding-top: 24px;
+      margin-top: 40px;
+      padding-top: 22px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       font-size: 13px;
       color: var(--muted);
     }
-    .keys {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .keys strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
+    .keys { display: flex; flex-wrap: wrap; gap: 14px; }
+    .keys strong { color: var(--ink); font-weight: 700; }
+
     @media (max-width: 860px) {
-      .wrap { padding: 40px 20px 64px; }
+      .wrap { padding: 36px 20px 60px; }
+      .hero-deck { grid-template-columns: 1fr; padding: 28px 24px; }
+      .hero-right, .hero-specs { align-items: flex-start; }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -151,67 +202,81 @@
   <div class="wrap">
     <header>
       <div class="kicker">2026년 4분기 성과관리 세미나</div>
-      <h1>다중 관계사 비밀번호 자동화<br>발표 슬라이드 3종</h1>
+      <h1>전 가족사 비밀번호 초기화 시스템화</h1>
       <p class="lead">
-        1인 10분(발표 7분 · 질의응답 3분) 기준으로 구성했습니다.<br>
-        발표 방향에 맞는 안을 클릭하면 바로 풀스크린 슬라이드가 열립니다.
+        듀얼 7680×2160(32:9) 대형 화면과 일반 16:9 화면을 모두 지원하는 최종 통합 발표본과
+        초기 시안 3종을 확인할 수 있습니다.
       </p>
     </header>
 
+    <a class="hero-deck" href="./presentation.html">
+      <div>
+        <div class="hero-tag">최종 발표본 · 듀얼 32:9 (7680×2160) 전용 · 3안 + 1안 통합</div>
+        <h2>전 가족사 비밀번호 초기화 시스템화</h2>
+        <p>
+          목표 대비 달성(8개 파이프라인) · 10개 이기종 DB 보안 경계 · 초기 동기식 장애 vs 비동기 로컬 Queue 분리 ·
+          무중단 3단계 격리 · 2인 테스트/시뮬레이터/고속 엑셀 · 2027년 과제까지 9장으로 통합했습니다.
+        </p>
+      </div>
+      <div class="hero-right">
+        <div class="hero-specs">
+          <span>기본 32:9 (듀얼 7680×2160) · W 키로 16:9 전환</span>
+          <span>대형 가독성 타이포 · B 키 중앙 경계선 확인</span>
+          <span>9장 · 발표 7분 + Q&amp;A 3분</span>
+        </div>
+        <span class="hero-cta">최종 발표본 열기 →</span>
+      </div>
+    </a>
+
+    <div class="sub-title">초기 비교 시안 (참고용)</div>
     <main class="grid">
-      <a class="tile dark" href="./deck-1.html">
+      <a class="tile" href="./deck-1.html">
         <div>
-          <div class="t-area">01 · 어려움 속 끝까지 완수한 사례</div>
-          <h2>한 명이 막혀도<br>수천 명은 멈추지 않게</h2>
-          <p>
-            6개 관계사 10개 이기종 DB 자동화 과정에서 겪은 중단 장애를
-            비동기 분리와 무중단 격리 설계로 돌파한 스토리.
-          </p>
+          <div class="t-area">시안 01 · 어려움 속 끝까지 완수한 사례</div>
+          <h3>한 명이 막혀도 수천 명은 멈추지 않게</h3>
+          <p>초기 동기식 장애와 비동기 분리·무중단 격리 스토리 중심 시안.</p>
         </div>
         <div class="t-foot">
-          <span>9장 · 발표 7분</span>
+          <span>9장</span>
           <span class="t-arrow">열기 →</span>
         </div>
       </a>
 
       <a class="tile" href="./deck-2.html">
         <div>
-          <div class="t-area">02 · 작지만 이전보다 나아진 변화</div>
-          <h2>전체 발송 전 2명에게 먼저,<br>수 분 엑셀을 수 초로</h2>
-          <p>
-            공지 2인 사전 테스트·문구 4차 축약, 고속 엑셀, 겸직자 묶음 발송 등
-            비개발 부서도 바로 공감하는 체감형 개선 사례.
-          </p>
+          <div class="t-area">시안 02 · 작지만 이전보다 나아진 변화</div>
+          <h3>전체 발송 전 2명에게 먼저, 수 분 엑셀을 수 초로</h3>
+          <p>2인 사전 테스트·고속 엑셀·겸직자 묶음 발송 등 체감 개선 중심 시안.</p>
         </div>
         <div class="t-foot">
-          <span>8장 · 발표 6.5분</span>
+          <span>8장</span>
           <span class="t-arrow">열기 →</span>
         </div>
       </a>
 
       <a class="tile" href="./deck-3.html">
         <div>
-          <div class="t-area">03 · 가장 의미 있는 핵심 성과</div>
-          <h2>별도 서버 없이 완성한<br>비밀번호 운영 완전 자동화</h2>
-          <p>
-            목표 대비 달성 결과(8개 파이프라인·300+ 개선), 보안 경계,
-            비동기 구조와 2027년 과제까지 한 번에 담은 통합안.
-          </p>
+          <div class="t-area">시안 03 · 가장 의미 있는 핵심 성과</div>
+          <h3>별도 서버 없이 완성한 비밀번호 운영 자동화</h3>
+          <p>성과 수치와 운영 안전장치 중심 초기 통합 시안.</p>
         </div>
         <div class="t-foot">
-          <span>9장 · 발표 7분</span>
+          <span>9장</span>
           <span class="t-arrow">열기 →</span>
         </div>
       </a>
     </main>
 
     <footer class="foot-bar">
-      <span>풀스크린 발표 시 F 키 · PDF 인쇄 시 Ctrl+P</span>
+      <span>단일 HTML 파일(presentation.html)은 로컬/USB에서도 독립 실행됩니다</span>
       <div class="keys">
         <span><strong>← →</strong> 이동</span>
-        <span><strong>N</strong> 발표 대본</span>
-        <span><strong>G</strong> 전체 목차</span>
-        <span><strong>T</strong> 10분 타이머</span>
+        <span><strong>W</strong> 32:9 / 16:9 전환</span>
+        <span><strong>B</strong> 듀얼 경계선</span>
+        <span><strong>N</strong> 대본</span>
+        <span><strong>G</strong> 목차</span>
+        <span><strong>T</strong> 타이머</span>
+        <span><strong>F</strong> 전체화면</span>
       </div>
     </footer>
   </div>

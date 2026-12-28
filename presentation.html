@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>전 가족사 비밀번호 초기화 시스템화 · 2026 4분기 성과관리 세미나 (듀얼 7680×2160)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-stone: #f6f6f4;
+      --bg-dark: #121418;
+      --bento: #f2f4f7;
+      --bento-white: #ffffff;
+      --bento-dark: #1c2028;
+      --ink: #14161a;
+      --body: #4a5160;
+      --muted: #7c8494;
+      --line: #e2e5eb;
+      --accent: #1648ce;
+      --accent-soft: #ecf2ff;
+      --dark-ink: #f7f8fa;
+      --dark-body: #aeb5c4;
+      --dark-muted: #747c8c;
+      --dark-line: #2a2f3a;
+      --dark-accent: #6da0ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--bg-stone);
+      word-break: keep-all;
+      letter-spacing: -0.025em;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Viewport wrapper that centers the scaled fixed-aspect stage */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Default 32:9 Dual-4K logical canvas (3840x1080 = exact 1:2 of 7680x2160) */
+    .stage {
+      width: 3840px;
+      height: 1080px;
+      position: relative;
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    body.mode-16x9 .stage {
+      width: 1920px;
+      height: 1080px;
+    }
+
+    /* Optional center bezel guide for dual-monitor verification (B key) */
+    .seam-guide {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      border-left: 3px dashed rgba(22, 72, 206, 0.55);
+      pointer-events: none;
+      display: none;
+      z-index: 20;
+    }
+    .seam-guide::after {
+      content: "듀얼 모니터 중앙 경계선 (x = 3840px)";
+      position: absolute;
+      top: 24px;
+      left: 16px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    body.show-seam:not(.mode-16x9) .seam-guide {
+      display: block;
+    }
+
+    /* Slide container: native 2-pane split (Left 4K + Right 4K) */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-white);
+      color: var(--ink);
+    }
+
+    .slide.active {
+      display: grid;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .slide.stone { background: var(--bg-stone); }
+    .slide.dark { background: var(--bg-dark); color: var(--dark-ink); }
+
+    /* Panes keep generous safety gutter around the center bezel (x=50%) */
+    .pane {
+      height: 100%;
+      padding: 84px 124px 86px 124px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      overflow: hidden;
+    }
+
+    .pane.left { padding-right: 140px; }
+    .pane.right { padding-left: 140px; }
+
+    /* Subtle vertical hairline on center only when NOT showing seam, optional for dark/light balance */
+    .slide.divided .pane.right {
+      position: relative;
+    }
+    .slide.divided .pane.right::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 84px;
+      bottom: 86px;
+      width: 1px;
+      background: var(--line);
+    }
+    .slide.dark.divided .pane.right::before {
+      background: var(--dark-line);
+    }
+
+    /* Typography — BIG, authoritative, back-of-hall readable (2x physical on 7680x2160) */
+    .kicker {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+    .slide.dark .kicker { color: var(--dark-accent); }
+
+    h1 {
+      margin: 0;
+      font-size: 102px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 62px;
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    .sub-heading {
+      margin: 0;
+      font-size: 46px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.52;
+      color: var(--body);
+      font-weight: 400;
+    }
+
+    .lead {
+      font-size: 34px;
+      line-height: 1.5;
+      color: var(--body);
+    }
+
+    .meta {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .accent { color: var(--accent); }
+    .slide.dark .accent { color: var(--dark-accent); }
+    .slide.dark h1, .slide.dark h2, .slide.dark h3, .slide.dark .sub-heading { color: var(--dark-ink); }
+    .slide.dark p, .slide.dark .lead, .slide.dark li { color: var(--dark-body); }
+    .slide.dark .meta { color: var(--dark-muted); }
+
+    /* Content wrappers */
+    .head-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stack.grow {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    /* Borderless Bento Tiles */
+    .tile {
+      background: var(--bento);
+      border-radius: 22px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .slide.stone .tile { background: var(--bento-white); }
+    .slide.dark .tile { background: var(--bento-dark); }
+
+    .tile.tint { background: var(--accent-soft); }
+    .tile.cobalt { background: var(--accent); color: #ffffff; }
+    .tile.cobalt h3, .tile.cobalt p, .tile.cobalt .t-label, .tile.cobalt .kpi-val, .tile.cobalt .kpi-lbl { color: #ffffff; }
+    .tile.cobalt .t-label { opacity: 0.85; }
+    .tile.cobalt p { color: #e2ecff; }
+
+    .tile.solid { background: var(--ink); color: #ffffff; }
+    .tile.solid h3 { color: #ffffff; }
+    .tile.solid p { color: #cbd2df; }
+    .tile.solid .t-label { color: var(--dark-accent); }
+
+    .t-label {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .t-label.muted { color: var(--muted); }
+    .slide.dark .t-label { color: var(--dark-accent); }
+    .slide.dark .t-label.muted { color: var(--dark-muted); }
+
+    /* Big KPI numbers */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .kpi-tile {
+      background: var(--bento-white);
+      border-radius: 24px;
+      padding: 46px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+    }
+    .kpi-tile.dark-tile {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .kpi-tile.dark-tile .kpi-val { color: #ffffff; }
+    .kpi-tile.dark-tile .kpi-lbl { color: #aeb5c4; }
+    .kpi-tile.dark-tile .t-label { color: var(--dark-accent); }
+
+    .kpi-val {
+      font-size: 76px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .kpi-lbl {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--body);
+      margin-top: 14px;
+    }
+
+    /* Hairline numbered rows */
+    .rows {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 20px;
+      padding: 32px 0;
+      border-top: 2px solid var(--line);
+      align-items: start;
+    }
+    .row:last-child { border-bottom: 2px solid var(--line); }
+    .slide.dark .row { border-top-color: var(--dark-line); }
+    .slide.dark .row:last-child { border-bottom-color: var(--dark-line); }
+
+    .row-num {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      padding-top: 4px;
+    }
+    .slide.dark .row-num { color: var(--dark-accent); }
+
+    .row h3 { margin-bottom: 10px; }
+
+    /* Clean bullets */
+    .pts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pts li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 29px;
+      line-height: 1.48;
+      color: var(--body);
+    }
+
+    .pts li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .slide.dark .pts li::before { background: var(--dark-accent); }
+    .pts strong { color: var(--ink); font-weight: 700; }
+    .slide.dark .pts strong { color: #ffffff; }
+
+    /* Big readable table */
+    .big-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 28px;
+    }
+
+    .big-table th {
+      text-align: left;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 20px 18px 0;
+      border-bottom: 2.5px solid var(--ink);
+    }
+
+    .big-table td {
+      padding: 26px 20px 26px 0;
+      border-bottom: 1.5px solid var(--line);
+      color: var(--body);
+      line-height: 1.42;
+      vertical-align: middle;
+    }
+
+    .big-table td:first-child {
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Bar chart visual */
+    .bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .bar-track {
+      height: 28px;
+      border-radius: 999px;
+      background: #e5e8ee;
+      overflow: hidden;
+    }
+    .bar-old {
+      width: 92%;
+      height: 100%;
+      border-radius: 999px;
+      background: #9aa2b1;
+    }
+    .bar-new {
+      width: 7%;
+      min-width: 44px;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Notification preview mockup */
+    .card-mock {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-mock-pill {
+      background: var(--bento);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tile.tint .card-mock-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .del {
+      text-decoration: line-through;
+      color: #aeb5c2;
+    }
+
+    /* SVG diagrams */
+    .svg-box {
+      width: 100%;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ============================================================
+       16:9 MODE OVERRIDES (Logical 1920x1080 = exact 1:2 of 3840x2160)
+       Keeps BOTH panes cleanly side-by-side with zero overflow!
+       ============================================================ */
+    body.mode-16x9 .pane {
+      padding: 58px 56px 66px 56px;
+      gap: 20px;
+    }
+    body.mode-16x9 .pane.left { padding-right: 48px; }
+    body.mode-16x9 .pane.right { padding-left: 48px; }
+    body.mode-16x9 .slide.divided .pane.right::before { top: 58px; bottom: 66px; }
+
+    body.mode-16x9 .kicker { font-size: 18px; }
+    body.mode-16x9 h1 { font-size: 62px; }
+    body.mode-16x9 h2 { font-size: 42px; }
+    body.mode-16x9 .sub-heading { font-size: 32px; }
+    body.mode-16x9 h3 { font-size: 25px; }
+    body.mode-16x9 p { font-size: 21px; line-height: 1.5; }
+    body.mode-16x9 .lead { font-size: 23px; }
+    body.mode-16x9 .meta { font-size: 17px; }
+    body.mode-16x9 .t-label { font-size: 16px; }
+
+    body.mode-16x9 .head-group { gap: 12px; }
+    body.mode-16x9 .stack { gap: 16px; }
+    body.mode-16x9 .grid-2 { gap: 18px; }
+    body.mode-16x9 .tile { padding: 24px 26px; border-radius: 16px; gap: 10px; }
+
+    body.mode-16x9 .kpi-grid { gap: 18px; }
+    body.mode-16x9 .kpi-tile { padding: 30px 28px; min-height: 210px; border-radius: 18px; }
+    body.mode-16x9 .kpi-val { font-size: 48px; }
+    body.mode-16x9 .kpi-lbl { font-size: 19px; margin-top: 8px; }
+
+    body.mode-16x9 .row { grid-template-columns: 52px 1fr; gap: 14px; padding: 20px 0; }
+    body.mode-16x9 .row-num { font-size: 21px; }
+    body.mode-16x9 .row h3 { margin-bottom: 6px; }
+
+    body.mode-16x9 .pts { gap: 12px; }
+    body.mode-16x9 .pts li { font-size: 20px; padding-left: 20px; }
+    body.mode-16x9 .pts li::before { width: 6px; height: 6px; }
+
+    body.mode-16x9 .big-table { font-size: 19px; }
+    body.mode-16x9 .big-table th { font-size: 16px; padding: 0 12px 12px 0; }
+    body.mode-16x9 .big-table td { padding: 17px 12px 17px 0; }
+
+    body.mode-16x9 .bar-wrap { gap: 14px; }
+    body.mode-16x9 .bar-head { font-size: 18px; margin-bottom: 6px; }
+    body.mode-16x9 .bar-track { height: 18px; }
+
+    body.mode-16x9 .card-mock { padding: 18px 20px; gap: 10px; border-radius: 14px; }
+    body.mode-16x9 .card-mock-pill { padding: 11px 14px; font-size: 19px; }
+
+    /* Floating Presentation Controls (screen-relative, not scaled) */
+    .floating-nav {
+      position: fixed;
+      right: 24px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(20, 22, 26, 0.82);
+      backdrop-filter: blur(10px);
+      color: #e5e7eb;
+      font-size: 13px;
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+    .floating-nav:hover, .floating-nav:focus-within { opacity: 1; }
+
+    .f-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .f-btn:hover { background: rgba(255, 255, 255, 0.15); color: #ffffff; }
+    .f-btn.active { background: var(--accent); color: #ffffff; }
+    .f-btn:disabled { opacity: 0.3; cursor: default; }
+
+    .f-sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 0 3px;
+    }
+
+    .f-counter {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 0 8px;
+    }
+    .f-timer { font-variant-numeric: tabular-nums; }
+    .f-timer.warn { color: #fbbf24; }
+    .f-timer.over { color: #f87171; }
+
+    .edge-progress {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      cursor: pointer;
+      z-index: 55;
+    }
+    .edge-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.22s ease;
+    }
+
+    /* Speaker notes drawer */
+    .notes-panel {
+      position: fixed;
+      left: 24px;
+      bottom: 68px;
+      width: min(760px, calc(100vw - 48px));
+      max-height: 220px;
+      overflow-y: auto;
+      background: rgba(18, 20, 24, 0.95);
+      backdrop-filter: blur(10px);
+      color: #f3f4f6;
+      border-radius: 14px;
+      padding: 18px 24px;
+      display: none;
+      z-index: 52;
+    }
+    .notes-panel.open { display: block; }
+    .notes-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dark-accent);
+      margin-bottom: 8px;
+    }
+    .notes-text {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #f3f4f6;
+    }
+    .speaker-note { display: none; }
+
+    /* Overview modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      padding: 40px 56px;
+      z-index: 70;
+      overflow-y: auto;
+    }
+    .overview-modal.open { display: flex; }
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .overview-head h2 { font-size: 24px; }
+    .ov-close {
+      appearance: none;
+      border: none;
+      background: var(--bento);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .overview-item {
+      appearance: none;
+      border: none;
+      background: var(--bento);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .overview-item:hover { transform: translateY(-2px); background: #e6e9ef; }
+    .overview-item.current { background: var(--accent-soft); }
+    .overview-item .ov-num { font-size: 13px; font-weight: 800; color: var(--accent); }
+    .overview-item .ov-title { margin-top: 8px; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+
+    @media print {
+      .floating-nav, .edge-progress, .notes-panel, .overview-modal, .seam-guide { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="stage" id="stage">
+      <div class="seam-guide" aria-hidden="true"></div>
+
+      <!-- ================================================================
+           SLIDE 01 · COVER (Warm Stone · Left Title / Right 2x2 Big KPIs)
+           ================================================================ -->
+      <section class="slide stone active" data-bg="#f6f6f4">
+        <div class="pane left">
+          <div class="kicker">2026년 4분기 성과관리 세미나 · 핵심 성과 및 장애 돌파기</div>
+          <div class="head-group" style="margin:auto 0;">
+            <h1>전 가족사 비밀번호<br>초기화 시스템화</h1>
+            <p class="lead">
+              한 명이 막혀도 수천 명은 멈추지 않게 —<br>
+              별도 서버 없이 완성한 6개 관계사 10개 이기종 DB 무중단 운영 체계
+            </p>
+          </div>
+          <div class="meta">발표 7분 + Q&amp;A 3분 (총 10분) · 듀얼 7680×2160 (32:9) 최적화</div>
+        </div>
+        <div class="pane right">
+          <div class="kpi-grid">
+            <div class="kpi-tile dark-tile">
+              <span class="t-label">SCOPE</span>
+              <div>
+                <div class="kpi-val">6개사 · 10 DB</div>
+                <div class="kpi-lbl">다종 RDBMS · 구형 레거시 통합</div>
+              </div>
+            </div>
+            <div class="kpi-tile">
+              <span class="t-label">TARGET</span>
+              <div>
+                <div class="kpi-val">수천 명</div>
+                <div class="kpi-lbl">재직자 정기 변경 · 메신저 안내</div>
+              </div>
+            </div>
+            <div class="kpi-tile">
+              <span class="t-label">OPERATIONS</span>
+              <div>
+                <div class="kpi-val">8개 파이프라인</div>
+                <div class="kpi-lbl">변경 · 발송 · 공지 · 엑셀 · 파기</div>
+              </div>
+            </div>
+            <div class="kpi-tile">
+              <span class="t-label">ITERATION</span>
+              <div>
+                <div class="kpi-val">300+ 개선</div>
+                <div class="kpi-lbl">추가 서버 0대 · 2개월 실운영 고도화</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-note">안녕하세요. 오늘 ‘전 가족사 비밀번호 초기화 시스템화’를 주제로, 별도 서버 증설 없이 6개 관계사 수천 명의 비밀번호 정기 초기화와 메신저 안내를 무중단 자동화 체계로 구축하고 장애를 돌파한 과정을 공유드리겠습니다. 발표는 7분 내외로 진행하고 뒤에 질문 시간을 드리겠습니다.</div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 02 · GOAL VS RESULT (Left) + 3 CONSTRAINTS (Right, from Deck 1)
+           ================================================================ -->
+      <section class="slide divided" data-bg="#ffffff">
+        <div class="pane left">
+          <div class="head-group">
+            <span class="kicker">01 · 목표 대비 달성 결과</span>
+            <h2>단순 변경 스크립트에서<br>8종 표준 운영 체계로</h2>
+          </div>
+          <div class="stack grow">
+            <div class="tile">
+              <span class="t-label muted">당초 목표</span>
+              <h3>정기 변경 및 메신저 개별 안내</h3>
+              <p>6개 관계사 재직자 비밀번호 정기 변경, 사내 메신저 발송, 기존 인프라 내 운영</p>
+            </div>
+            <div class="tile tint">
+              <span class="t-label">실제 달성 결과</span>
+              <h3>전 생애주기 8개 파이프라인 완비</h3>
+              <ul class="pts">
+                <li><strong>변경 · 발송 비동기 분리</strong> + 미발송 선별 재발송</li>
+                <li><strong>2종 엑셀 추출</strong> (수 초 고속 엑셀 + 원천 대조 정밀 엑셀)</li>
+                <li><strong>카드형 일정 공지</strong> + <strong>오프라인 시뮬레이터 · 7일 만료 · 수동 파기</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane right">
+          <div class="head-group">
+            <span class="kicker">당시의 현실 제약</span>
+            <h2 class="sub-heading">왜 이 과제가 유독 까다로웠을까?</h2>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <div class="row-num">01</div>
+              <div>
+                <h3>6개 법인 · 10개 이기종 DB 혼재</h3>
+                <p>서로 다른 DB 엔진과 구형 레거시 DB가 섞여 있고, 퇴사자·겸직자·단독 계정 기준도 법인마다 달랐습니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-num">02</div>
+              <div>
+                <h3>별도 관리 서버 증설 불가</h3>
+                <p>기존 사내 CI/CD와 컨테이너 볼륨만으로 처리해야 했고, 로그에 평문·연락처·토큰 노출은 절대 금지였습니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-num">03</div>
+              <div>
+                <h3>메신저 API 속도 제한</h3>
+                <p>분당 200~240건 제한으로 발송에만 15분 이상 걸렸고, 누락 시 다음 날 출근 로그인 문의로 직결됐습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-note">당초 목표는 6개 관계사 비밀번호를 정기 변경하고 메신저로 보내는 것이었습니다. 하지만 실제 현장에 맞추다 보니 재발송, 고속 엑셀, 일정 공지, 시뮬레이터, 수동 파기까지 총 8개 파이프라인으로 확장됐습니다. 오른쪽에 보시듯 10개 이기종 DB, 추가 서버 불가, 메신저 API 속도 제한이라는 세 가지 제약을 동시에 풀어야 했기 때문입니다.</div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 03 · 6 COMPANIES 10 DBS & SECURITY BOUNDARY
+           ================================================================ -->
+      <section class="slide divided" data-bg="#ffffff">
+        <div class="pane left">
+          <div class="head-group">
+            <span class="kicker">02 · 대상 범위와 보안 경계</span>
+            <h2>서로 다른 10개 DB를<br><span class="accent">하나의 표준</span>으로 통합</h2>
+            <p class="lead">법인마다 다른 DB 엔진과 예외 계정을 코드로 표준화하고, 민감 정보는 실행 로그에서 완전히 차단했습니다.</p>
+          </div>
+          <div class="stack">
+            <div class="tile">
+              <span class="t-label">보안 경계 3원칙</span>
+              <ul class="pts">
+                <li><strong>로그 무노출</strong> — 평문 비밀번호 · 연락처 · 식별자 · 토큰 기록 금지</li>
+                <li><strong>암호화 보관</strong> — 로컬 보관값 대칭키 암호화 적용</li>
+                <li><strong>자동 만료 · 파기</strong> — 발급 7일 후 자동 차단 및 즉시 수동 파기</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane right" style="justify-content:center;">
+          <table class="big-table">
+            <thead>
+              <tr>
+                <th style="width:16%;">법인</th>
+                <th style="width:32%;">연동 원천 DB (10개)</th>
+                <th style="width:52%;">재직 판별 및 예외 처리</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A사</td>
+                <td>복수 RDBMS (2개)</td>
+                <td>재직 교집합 기준 · 특수 부서 그룹 별도 엑셀 분리</td>
+              </tr>
+              <tr>
+                <td>B사</td>
+                <td>복수 RDBMS (2개)</td>
+                <td>통합 SSO(연락처 우선 · 사번 보완) 매핑 기준축</td>
+              </tr>
+              <tr>
+                <td>C사</td>
+                <td>복수 RDBMS (2개)</td>
+                <td>보조 인증 계정 포함 · 겸직자 교차 법인 ID 매칭</td>
+              </tr>
+              <tr>
+                <td>D사</td>
+                <td>이기종 · 레거시 포함 (2개)</td>
+                <td>구형 레거시 호환 계층 · 단독 계정 유형 모두 지원</td>
+              </tr>
+              <tr>
+                <td>E · F사</td>
+                <td>단일 RDBMS 각 1개 (2개)</td>
+                <td>각사 재직자 기준 · 초기 NULL 비밀번호 안전 반영</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="speaker-note">6개 관계사에 10개 DB가 서로 다른 엔진과 구형 레거시까지 섞여 있었고, 단독 계정이나 특수 부서 그룹처럼 법인별 예외도 많았습니다. 이를 하나의 표준 파이프라인으로 통합하면서도, 왼쪽 세 가지 보안 경계 원칙에 따라 평문과 연락처, 토큰이 로그에 남지 않도록 철저히 격리했습니다.</div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 04 · DARK IMPACT — BEFORE (Left 4K) vs AFTER (Right 4K)
+           ================================================================ -->
+      <section class="slide dark divided" data-bg="#121418">
+        <div class="pane left">
+          <div class="head-group">
+            <span class="kicker" style="color:#8b93a5;">03 · BEFORE — 초기 동기식 시행착오</span>
+            <h2>발송 오류 1건이<br>전체 배치와 다음 회차를 막았습니다</h2>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 1560 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="초기 동기식 중단 흐름">
+              <rect x="0" y="16" width="335" height="188" rx="20" fill="#1C2028"/>
+              <text x="32" y="64" fill="#747C8C" font-size="20" font-weight="700">STEP 1</text>
+              <text x="32" y="112" fill="#F7F8FA" font-size="32" font-weight="800">6개사 DB 수집</text>
+              <text x="32" y="156" fill="#AEB5C4" font-size="23">10개 원천 DB + SSO</text>
+
+              <path d="M353 110H397M397 110L386 100M397 110L386 120" stroke="#747C8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="415" y="16" width="335" height="188" rx="20" fill="#1C2028"/>
+              <text x="447" y="64" fill="#747C8C" font-size="20" font-weight="700">STEP 2</text>
+              <text x="447" y="112" fill="#F7F8FA" font-size="32" font-weight="800">비밀번호 변경</text>
+              <text x="447" y="156" fill="#AEB5C4" font-size="23">저장소 전체 락 점유</text>
+
+              <path d="M768 110H812M812 110L801 100M812 110L801 120" stroke="#747C8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="830" y="16" width="335" height="188" rx="20" fill="#1C2028"/>
+              <text x="862" y="64" fill="#747C8C" font-size="20" font-weight="700">STEP 3</text>
+              <text x="862" y="112" fill="#F7F8FA" font-size="32" font-weight="800">1명씩 순차 발송</text>
+              <text x="862" y="156" fill="#AEB5C4" font-size="23">속도 제한 · 타임아웃</text>
+
+              <path d="M1183 110H1227M1227 110L1216 100M1227 110L1216 120" stroke="#D97777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="1245" y="16" width="315" height="188" rx="20" fill="#2B1C20"/>
+              <text x="1275" y="64" fill="#F09898" font-size="20" font-weight="700">BREAKDOWN</text>
+              <text x="1275" y="112" fill="#FFFFFF" font-size="32" font-weight="800">전체 중단</text>
+              <text x="1275" y="156" fill="#E3B3B8" font-size="23">다음 회차까지 차단</text>
+            </svg>
+          </div>
+          <div class="tile">
+            <ul class="pts">
+              <li>DB 변경이 끝나도 뒷단 발송 오류 1건으로 <strong>배치 전체 실패 · 상태 꼬임</strong></li>
+              <li>미발송 건을 다시 보내려면 <strong>6개사 원천 DB를 매번 처음부터 재조회</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pane right">
+          <div class="head-group">
+            <span class="kicker">AFTER — 핵심 전환점 (비동기 분리)</span>
+            <h2>‘쓰는 일’과 ‘배달하는 일’을<br><span class="accent">로컬 Queue</span>로 분리했습니다</h2>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 1560 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="비동기 로컬 Queue 분리 흐름">
+              <rect x="0" y="16" width="335" height="188" rx="20" fill="#1C2028"/>
+              <text x="32" y="64" fill="#747C8C" font-size="20" font-weight="700">JOB 1 · 생성기</text>
+              <text x="32" y="112" fill="#F7F8FA" font-size="32" font-weight="800">변경 · 카드 생성</text>
+              <text x="32" y="156" fill="#AEB5C4" font-size="23">적재 후 즉시 종료</text>
+
+              <path d="M353 110H397M397 110L386 100M397 110L386 120" stroke="#6DA0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="415" y="16" width="325" height="188" rx="20" fill="#1648CE"/>
+              <text x="447" y="64" fill="#C7DBFF" font-size="20" font-weight="700">BUFFER</text>
+              <text x="447" y="112" fill="#FFFFFF" font-size="32" font-weight="800">로컬 발송 Queue</text>
+              <text x="447" y="156" fill="#DCE8FF" font-size="23">대상 · 문구 · 상태 보관</text>
+
+              <path d="M758 110H802M802 110L791 100M802 110L791 120" stroke="#6DA0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="820" y="16" width="355" height="188" rx="20" fill="#1C2028"/>
+              <text x="852" y="64" fill="#6DA0FF" font-size="20" font-weight="700">JOB 2 · 발송 워커</text>
+              <text x="852" y="112" fill="#F7F8FA" font-size="32" font-weight="800">비동기 발송</text>
+              <text x="852" y="156" fill="#AEB5C4" font-size="23">원천 조회 0회 · 2회 재시도</text>
+
+              <path d="M1193 110H1237M1237 110L1226 100M1237 110L1226 120" stroke="#6DA0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="1255" y="16" width="305" height="188" rx="20" fill="#1C2028"/>
+              <text x="1285" y="64" fill="#747C8C" font-size="20" font-weight="700">SYNC</text>
+              <text x="1285" y="112" fill="#F7F8FA" font-size="32" font-weight="800">영수증 동기화</text>
+              <text x="1285" y="156" fill="#AEB5C4" font-size="23">선별 재발송 · 중복 차단</text>
+            </svg>
+          </div>
+          <div class="tile">
+            <ul class="pts">
+              <li><strong>장애 전파 차단</strong> — 메신저가 지연돼도 DB 변경·락은 이미 안전 종료</li>
+              <li><strong>추가 서버 비용 0원</strong> — 기존 컨테이너 볼륨 내 로컬 Queue로 초경량 재발송</li>
+            </ul>
+          </div>
+        </div>
+        <div class="speaker-note">가장 큰 전환점입니다. 왼쪽이 초기 동기식 구조로, 메신저 발송에서 오류 하나만 나도 앞단 상태 락과 얽혀 전체가 멈추고 다음 회차까지 차단됐습니다. 그래서 오른쪽처럼 변경·카드 생성과 발송 워커를 로컬 Queue로 완전히 분리했습니다. 추가 메시지 서버 없이 기존 볼륨 안에 구현해 장애 전파를 끊고, 원천 DB 조회 없이 미발송 건만 가볍게 재발송할 수 있게 됐습니다.</div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 05 · NON-STOP 3-LAYER ISOLATION (from Deck 1) + CONCURRENT USER
+           ================================================================ -->
+      <section class="slide divided" data-bg="#ffffff">
+        <div class="pane left">
+          <div class="head-group">
+            <span class="kicker">04 · 무중단 격리 원칙</span>
+            <h2>한 명이 막혀도<br>나머지 99.9%는<br><span class="accent">끝까지 완주합니다</span></h2>
+            <p class="lead">수천 명 데이터가 매번 100% 깨끗할 수는 없다는 전제에서 단계마다 격리 벽을 세웠습니다.</p>
+          </div>
+          <div class="tile tint">
+            <span class="t-label">교차 법인 겸직자 보완</span>
+            <h3>동일 사번 1통 묶음 발송</h3>
+            <p>A사에는 연락처가 있고 B사에는 비어 있어 누락되던 겸직자도, 동일 사번의 고유 수신 ID가 1개 확정되면 <strong>두 법인 비밀번호를 1통의 카드로 통합 발송</strong>(모호 시 자동 격리)합니다.</p>
+          </div>
+        </div>
+
+        <div class="pane right">
+          <div class="stack grow">
+            <div class="tile">
+              <span class="t-label">01 · 법인 단위 격리</span>
+              <h3>1개사 DB 장애 시 나머지 5개사 정상 진행</h3>
+              <p>특정 관계사가 점검·접속 불가 상태여도 해당 법인만 제외 기록하고 나머지 5개사는 멈추지 않습니다.</p>
+            </div>
+            <div class="tile">
+              <span class="t-label">02 · 개인 단위 격리</span>
+              <h3>충돌 1건만 스킵, 성공 인원 발송 진행</h3>
+              <p>개별 계정 충돌이 나도 해당 사번만 사유를 기록해 격리하고, 성공한 인원의 발송 워커는 그대로 실행됩니다.</p>
+            </div>
+            <div class="tile">
+              <span class="t-label">03 · 발송 단위 자동 회복</span>
+              <h3>토큰 자동 재발급 · 2회차 자동 재시도</h3>
+              <p>토큰 만료 시 즉시 재발급하고, 속도 제한·타임아웃은 연결 초기화 후 2회차에 자동 재전송합니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-note">두 번째 원칙은 무중단 격리입니다. 오른쪽처럼 법인 단위, 개인 단위, 발송 단위 3단계에 격리 벽을 세워 한 회사나 한 명에 문제가 생겨도 나머지 인원은 끝까지 안내를 받습니다. 왼쪽 아래처럼 한 법인에만 연락처가 있던 겸직자도 동일 사번 고유 ID가 1개 확정되면 1통 카드로 묶어 보내 누락을 줄였습니다.</div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 06 · FIELD DETAILS: 2-PERSON TEST + SIMULATOR + FAST EXCEL
+           ================================================================ -->
+      <section class="slide divided" data-bg="#ffffff">
+        <div class="pane left">
+          <div class="head-group">
+            <span class="kicker">05 · 현업 체감 디테일 ①</span>
+            <h2>전체 공지 전 2인 테스트와<br>카드 문구 4차 축약</h2>
+          </div>
+          <div class="grid-2" style="flex:1;align-items:stretch;">
+            <div class="tile">
+              <span class="t-label muted">BEFORE · 초안</span>
+              <div class="card-mock">
+                <strong style="font-size:28px;">비밀번호 변경 일정 안내</strong>
+                <p class="del" style="font-size:24px;">금일은 변경되지 않으며 차주 진행됩니다.</p>
+                <div class="card-mock-pill"><span class="del">금일 일정 | 미변경 (기존 유지)</span></div>
+                <p class="del" style="font-size:23px;">안녕하세요. 변경 시 별도 안내드립니다.</p>
+                <p style="font-size:23px;color:#7c8494;">1. 기존 비번 로그인 · <span class="del">2. 별도 안내... 3. 문의처...</span></p>
+              </div>
+            </div>
+            <div class="tile tint">
+              <span class="t-label">AFTER · 4차 수정본</span>
+              <div class="card-mock">
+                <strong style="font-size:28px;">비밀번호 변경 일정 안내</strong>
+                <div class="card-mock-pill">기존 비밀번호 유지 · 변경 예정일</div>
+                <p style="font-size:25px;color:#14161a;"><strong>핵심 안내</strong><br>· 기존 비밀번호로 정상 로그인</p>
+              </div>
+              <p style="font-size:24px;color:#1648ce;font-weight:700;">팀장·담당자 2인 사전 확인 후 전사 발송 → 모바일 3초 가독성</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane right">
+          <div class="head-group">
+            <span class="kicker">현업 체감 디테일 ② · 사전 검증</span>
+            <h2 class="sub-heading">가상 시뮬레이터 &amp; 고속 엑셀</h2>
+          </div>
+          <div class="stack grow">
+            <div class="tile">
+              <span class="t-label">오프라인 가상 발송 시뮬레이터</span>
+              <h3>네트워크 차단 상태에서 수천 건 사전 리허설</h3>
+              <p>가상 오류율(속도 제한·타임아웃)과 시간 배속을 지정해 <strong>2회차 재시도·속도 제어·영수증 기록</strong>을 실운영 전 미리 검증합니다.</p>
+            </div>
+            <div class="tile">
+              <span class="t-label">결과 엑셀 추출 속도 개선</span>
+              <h3>수천 명 결과 엑셀 <span class="accent">수 분 → 수 초</span></h3>
+              <div class="bar-wrap">
+                <div>
+                  <div class="bar-head"><span style="color:#7c8494;">Before · 원천 DB 해시 전수 대조</span><span style="color:#7c8494;">수 분</span></div>
+                  <div class="bar-track"><div class="bar-old"></div></div>
+                </div>
+                <div>
+                  <div class="bar-head"><span>After · 고속 엑셀 (로컬 보관소)</span><span class="accent">수 초</span></div>
+                  <div class="bar-track"><div class="bar-new"></div></div>
+                </div>
+              </div>
+              <p style="font-size:25px;">미발송 사유 코드 자동 기입 · 전 셀 텍스트 처리로 사번 앞자리 0 보존</p>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-note">현장에서 바로 체감한 디테일입니다. 왼쪽처럼 일정 공지 때는 팀장님과 2인 사전 테스트를 하며 중복 문구를 4번이나 덜어내 모바일에서 3초 만에 읽히게 다듬었습니다. 오른쪽에는 네트워크를 끊고 수천 건을 리허설하는 가상 시뮬레이터와, 수 분 걸리던 결과 엑셀을 수 초로 줄이고 실패 사유까지 자동 기입하는 고속 엑셀을 적용했습니다.</div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 07 · 4 SAFETY GUARDRAILS + ORGANIZATIONAL IMPACT
+           ================================================================ -->
+      <section class="slide divided" data-bg="#ffffff">
+        <div class="pane left">
+          <div class="head-group">
+            <span class="kicker">06 · 운영 안전장치</span>
+            <h2>사람의 주의력 대신<br>시스템이 막아 주는 4가지</h2>
+          </div>
+          <div class="grid-2" style="flex:1;align-content:center;">
+            <div class="tile">
+              <span class="t-label">01</span>
+              <h3>오프라인 시뮬레이터</h3>
+              <p>실제 발송 전 네트워크 차단 상태로 수천 건 오류 시나리오 검증</p>
+            </div>
+            <div class="tile">
+              <span class="t-label">02</span>
+              <h3>동시 실행 차단</h3>
+              <p>8개 파이프라인 공통 잠금 공유 및 잔여 컨테이너 자동 정리</p>
+            </div>
+            <div class="tile">
+              <span class="t-label">03</span>
+              <h3>7일 만료 · 수동 파기</h3>
+              <p>7일 경과 시 평문 차단, 필요 시 기준 시각 이전 보관값 즉시 삭제</p>
+            </div>
+            <div class="tile">
+              <span class="t-label">04</span>
+              <h3>중복 차단 · CI 검증</h3>
+              <p>발송 완료자 재발송 자동 차단 및 컨테이너 자동화 검증 통과 후 반영</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane right">
+          <div class="head-group">
+            <span class="kicker">조직에 가져온 변화</span>
+            <h2 class="sub-heading">지속 가능한 보안 운영 기반 확보</h2>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <div class="row-num">보안</div>
+              <div>
+                <h3>정기 로테이션 상시 가동</h3>
+                <p>추가 인력·서버 없이 6개 관계사 전 재직자 정기 변경을 상시 운영하고 2차 유출 위험을 낮췄습니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-num">효율</div>
+              <div>
+                <h3>선별 재처리 · 즉시 대응</h3>
+                <p>장애 시 전체 재실행 대신 미발송 건만 선별 발송하고, 수 초 내 결과 엑셀로 현업 문의에 즉시 대응합니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-num">문화</div>
+              <div>
+                <h3>당일 검증 · 반영 리듬</h3>
+                <p>현장 피드백을 당일 수정하고 자동 검증까지 마치는 빠른 개선 루프와 재사용 패턴을 정착시켰습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-note">운영자가 실수하기 어렵도록 왼쪽 네 가지 안전장치를 갖췄습니다. 그 결과 오른쪽처럼 추가 인력이나 서버 없이도 정기 보안 운영을 상시 가동할 수 있게 됐고, 실패 건만 선별 대응하며 현장 피드백을 당일 반영하는 문화가 자리 잡았습니다.</div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 08 · DARK IMPACT — LEARNINGS (Left) & 2027 CHALLENGE (Right)
+           ================================================================ -->
+      <section class="slide dark divided" data-bg="#121418">
+        <div class="pane left">
+          <div class="head-group">
+            <span class="kicker">07 · 2026년에 배운 점</span>
+            <h2>시행착오가 남긴<br>세 가지 운영 원칙</h2>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <div class="row-num">01</div>
+              <div>
+                <h3>완벽한 코드보다 멈추지 않는 구조</h3>
+                <p>에러가 절대 안 나길 기대하기보다, 에러가 나도 격리되고 사유가 남는 설계가 실운영을 지킵니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-num">02</div>
+              <div>
+                <h3>실전 전 10분 테스트의 가치</h3>
+                <p>가상 시뮬레이터와 2인 사전 테스트가 수백 건의 현장 문의를 사전에 막아 줍니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-num">03</div>
+              <div>
+                <h3>현업 접점 디테일이 완성도</h3>
+                <p>안내 문구 한 줄, 엑셀 추출 속도 같은 마지막 접점이 시스템 전체의 신뢰를 결정합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane right">
+          <div class="head-group">
+            <span class="kicker">2027년 새로운 도전</span>
+            <h2>내년 가장 먼저 시도할 1가지</h2>
+          </div>
+          <div class="stack grow">
+            <div class="tile cobalt">
+              <span class="t-label">2027 FIRST STEP</span>
+              <h3>6개 관계사 재직·퇴사자 판별 및<br>통합 계정 식별 기준 표준화 착수</h3>
+              <p>올해 10개 DB를 직접 엮으며 확인한 법인별 데이터 격차를 근본적으로 줄이겠습니다.</p>
+            </div>
+            <div class="grid-2">
+              <div class="tile">
+                <span class="t-label">기술 확산</span>
+                <h3>비동기 · 시뮬레이션 템플릿</h3>
+                <p>대규모 정기 배치 업무에 무중단 패턴을 표준으로 재활용</p>
+              </div>
+              <div class="tile">
+                <span class="t-label">타 부서 개방</span>
+                <h3>카드형 공지 · 2인 테스트</h3>
+                <p>교육·행사·제도 안내에도 쉽게 붙여 쓰는 공통 모듈로 확장</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-note">올해 가장 크게 배운 점은 왼쪽 세 가지입니다. 에러가 나도 멈추지 않는 구조, 10분 사전 테스트의 힘, 그리고 안내 문구와 엑셀 같은 현장 디테일입니다. 2027년에는 오른쪽처럼 6개 관계사의 재직·계정 식별 기준 표준화부터 가장 먼저 착수하고, 검증된 비동기 패턴과 카드형 공지 모듈을 타 부서 업무에도 확산하겠습니다.</div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 09 · CLOSING & Q&A (Warm Stone)
+           ================================================================ -->
+      <section class="slide stone divided" data-bg="#f6f6f4">
+        <div class="pane left">
+          <div class="kicker">08 · Q&amp;A</div>
+          <div class="head-group" style="margin:auto 0;">
+            <h1>감사합니다<br>편하게 질문해 주세요</h1>
+            <p class="lead">
+              별도 서버가 없어 포기하는 대신,<br>
+              <strong>분리 · 격리 · 사전 테스트</strong> 원칙으로<br>
+              6개 관계사 수천 명의 무중단 보안 운영을 현실로 만들었습니다.
+            </p>
+          </div>
+          <div class="meta">Q&amp;A 3분 · 타 부서 관점의 의견과 질문 환영합니다</div>
+        </div>
+
+        <div class="pane right">
+          <div class="stack grow">
+            <div class="tile">
+              <span class="t-label">기획 · HR 부서 관점</span>
+              <h3>전사 공지 문구 축약 기준</h3>
+              <p>2인 테스트하며 문구를 4번 줄였을 때, 직원이 헷갈리지 않게 만든 기준과 실제 반응</p>
+            </div>
+            <div class="tile">
+              <span class="t-label">디자인 · 영업 부서 관점</span>
+              <h3>카드형 공지 · 사전 테스트 재활용</h3>
+              <p>사내 메신저 알림 카드와 테스트 발송 기능을 타 부서 정기 안내·캠페인에 활용하는 방법</p>
+            </div>
+            <div class="tile">
+              <span class="t-label">개발 · 운영팀 관점</span>
+              <h3>로컬 Queue · 무중단 격리 노하우</h3>
+              <p>별도 서버 없이 CI/CD와 로컬 Queue로 운영할 때 가장 신경 쓴 안전장치와 시뮬레이터 구성</p>
+            </div>
+          </div>
+        </div>
+        <div class="speaker-note">이상으로 발표를 마치겠습니다. 기술적인 부분부터 전사 공지 문구 기준, 타 부서 활용 아이디어까지 어떤 질문이든 편하게 주시면 답변드리겠습니다. 경청해 주셔서 감사합니다.</div>
+      </section>
+
+    </main>
+  </div>
+
+  <aside class="notes-panel" id="notesPanel" aria-live="polite">
+    <div class="notes-label">발표자 대본 (N 닫기)</div>
+    <p class="notes-text" id="notesText"></p>
+  </aside>
+
+  <nav class="floating-nav" aria-label="슬라이드 조작">
+    <a class="f-btn" href="./index.html">목록</a>
+    <span class="f-sep"></span>
+    <button type="button" class="f-btn" id="prevBtn">←</button>
+    <span class="f-counter" id="slideCounter">01 / 09</span>
+    <button type="button" class="f-btn" id="nextBtn">→</button>
+    <span class="f-sep"></span>
+    <button type="button" class="f-btn active" id="ratioBtn" title="화면 비율 전환 (단축키 W)">32:9 (7680)</button>
+    <button type="button" class="f-btn" id="seamBtn" title="듀얼 모니터 중앙 경계선 미리보기 (단축키 B)">경계선</button>
+    <span class="f-sep"></span>
+    <button type="button" class="f-btn f-timer" id="timerBtn" title="클릭 시작/정지 · 더블클릭 초기화">00:00</button>
+    <button type="button" class="f-btn" id="notesBtn" title="단축키 N">대본</button>
+    <button type="button" class="f-btn" id="overviewBtn" title="단축키 G">목차</button>
+    <button type="button" class="f-btn" id="fsBtn" title="단축키 F">전체</button>
+  </nav>
+
+  <div class="edge-progress" id="progressTrack" title="클릭하여 이동">
+    <div class="edge-progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
+    <div class="overview-head">
+      <h2>전 가족사 비밀번호 초기화 시스템화 · 전체 목차 (9장)</h2>
+      <button type="button" class="ov-close" id="closeOverviewBtn">닫기 (ESC)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var stage = document.getElementById("stage");
+      var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+      if (!stage || !slides.length) return;
+
+      var current = 0;
+      var total = slides.length;
+      var is16x9 = false;
+
+      var counterEl = document.getElementById("slideCounter");
+      var progressFill = document.getElementById("progressFill");
+      var progressTrack = document.getElementById("progressTrack");
+      var notesPanel = document.getElementById("notesPanel");
+      var notesText = document.getElementById("notesText");
+      var notesBtn = document.getElementById("notesBtn");
+      var overviewModal = document.getElementById("overviewModal");
+      var overviewGrid = document.getElementById("overviewGrid");
+      var overviewBtn = document.getElementById("overviewBtn");
+      var closeOverviewBtn = document.getElementById("closeOverviewBtn");
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var fsBtn = document.getElementById("fsBtn");
+      var timerBtn = document.getElementById("timerBtn");
+      var ratioBtn = document.getElementById("ratioBtn");
+      var seamBtn = document.getElementById("seamBtn");
+
+      var timerRunning = false;
+      var timerSeconds = 0;
+      var timerHandle = null;
+
+      function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+      function resizeStage() {
+        var baseW = is16x9 ? 1920 : 3840;
+        var baseH = 1080;
+        var scale = Math.min(window.innerWidth / baseW, window.innerHeight / baseH);
+        stage.style.transform = "scale(" + scale.toFixed(5) + ")";
+      }
+
+      function applyRatio(use16x9) {
+        is16x9 = !!use16x9;
+        document.body.classList.toggle("mode-16x9", is16x9);
+        if (ratioBtn) {
+          ratioBtn.textContent = is16x9 ? "16:9 (3840)" : "32:9 (7680)";
+          ratioBtn.classList.toggle("active", !is16x9);
+        }
+        if (seamBtn) {
+          seamBtn.style.display = is16x9 ? "none" : "";
+        }
+        try {
+          sessionStorage.setItem("seminar_ratio", is16x9 ? "16x9" : "32x9");
+        } catch (e) {}
+        resizeStage();
+      }
+
+      function toggleSeam() {
+        if (is16x9) return;
+        var on = document.body.classList.toggle("show-seam");
+        if (seamBtn) seamBtn.classList.toggle("active", on);
+      }
+
+      function renderTimer() {
+        if (!timerBtn) return;
+        var mins = Math.floor(timerSeconds / 60);
+        var secs = timerSeconds % 60;
+        timerBtn.textContent = pad2(mins) + ":" + pad2(secs);
+        timerBtn.classList.remove("warn", "over");
+        if (timerSeconds >= 600) timerBtn.classList.add("over");
+        else if (timerSeconds >= 420) timerBtn.classList.add("warn");
+      }
+
+      function toggleTimer() {
+        if (timerRunning) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          timerRunning = false;
+        } else {
+          timerRunning = true;
+          timerHandle = setInterval(function () {
+            timerSeconds += 1;
+            renderTimer();
+          }, 1000);
+        }
+        renderTimer();
+      }
+
+      function resetTimer() {
+        if (timerHandle) clearInterval(timerHandle);
+        timerHandle = null;
+        timerRunning = false;
+        timerSeconds = 0;
+        renderTimer();
+      }
+
+      function getSlideTitle(slide, idx) {
+        var h = slide.querySelector("h1, h2");
+        return h ? h.textContent.replace(/\s+/g, " ").trim() : "슬라이드 " + (idx + 1);
+      }
+
+      function updateNotes() {
+        if (!notesText) return;
+        var noteEl = slides[current].querySelector(".speaker-note");
+        notesText.textContent = noteEl ? noteEl.textContent.trim() : "등록된 발표 대본이 없습니다.";
+      }
+
+      function buildOverview() {
+        if (!overviewGrid) return;
+        while (overviewGrid.firstChild) overviewGrid.removeChild(overviewGrid.firstChild);
+        slides.forEach(function (slide, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "overview-item" + (idx === current ? " current" : "");
+          var numDiv = document.createElement("div");
+          numDiv.className = "ov-num";
+          numDiv.textContent = pad2(idx + 1);
+          var titleDiv = document.createElement("div");
+          titleDiv.className = "ov-title";
+          titleDiv.textContent = getSlideTitle(slide, idx);
+          btn.appendChild(numDiv);
+          btn.appendChild(titleDiv);
+          btn.addEventListener("click", function () {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      function goTo(index) {
+        if (index < 0) index = 0;
+        if (index >= total) index = total - 1;
+        slides[current].classList.remove("active");
+        current = index;
+        var activeSlide = slides[current];
+        activeSlide.classList.add("active");
+
+        var bg = activeSlide.getAttribute("data-bg") || "#ffffff";
+        document.body.style.backgroundColor = bg;
+
+        if (counterEl) counterEl.textContent = pad2(current + 1) + " / " + pad2(total);
+        if (progressFill) progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + "%";
+        if (prevBtn) prevBtn.disabled = current === 0;
+        if (nextBtn) nextBtn.disabled = current === total - 1;
+
+        updateNotes();
+        if (overviewModal && overviewModal.classList.contains("open")) buildOverview();
+
+        try {
+          history.replaceState(null, "", "#slide-" + (current + 1));
+        } catch (e) {}
+      }
+
+      function toggleNotes(force) {
+        if (!notesPanel || !notesBtn) return;
+        var open = typeof force === "boolean" ? force : !notesPanel.classList.contains("open");
+        notesPanel.classList.toggle("open", open);
+        notesBtn.classList.toggle("active", open);
+      }
+
+      function toggleOverview(force) {
+        if (!overviewModal || !overviewBtn) return;
+        var open = typeof force === "boolean" ? force : !overviewModal.classList.contains("open");
+        if (open) buildOverview();
+        overviewModal.classList.toggle("open", open);
+        overviewBtn.classList.toggle("active", open);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+      }
+
+      window.addEventListener("resize", resizeStage);
+      if (prevBtn) prevBtn.addEventListener("click", function () { goTo(current - 1); });
+      if (nextBtn) nextBtn.addEventListener("click", function () { goTo(current + 1); });
+      if (notesBtn) notesBtn.addEventListener("click", function () { toggleNotes(); });
+      if (overviewBtn) overviewBtn.addEventListener("click", function () { toggleOverview(); });
+      if (closeOverviewBtn) closeOverviewBtn.addEventListener("click", function () { toggleOverview(false); });
+      if (fsBtn) fsBtn.addEventListener("click", toggleFullscreen);
+      if (ratioBtn) ratioBtn.addEventListener("click", function () { applyRatio(!is16x9); });
+      if (seamBtn) seamBtn.addEventListener("click", toggleSeam);
+
+      if (timerBtn) {
+        timerBtn.addEventListener("click", toggleTimer);
+        timerBtn.addEventListener("dblclick", function (e) { e.preventDefault(); resetTimer(); });
+        renderTimer();
+      }
+
+      if (progressTrack) {
+        progressTrack.addEventListener("click", function (e) {
+          var rect = progressTrack.getBoundingClientRect();
+          var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          goTo(Math.min(total - 1, Math.floor(ratio * total)));
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        var key = e.key;
+        if (key === "Escape") {
+          if (overviewModal && overviewModal.classList.contains("open")) toggleOverview(false);
+          else if (notesPanel && notesPanel.classList.contains("open")) toggleNotes(false);
+          return;
+        }
+        if (overviewModal && overviewModal.classList.contains("open")) return;
+
+        if (key === "ArrowRight" || key === "PageDown" || key === " ") {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (key === "ArrowLeft" || key === "PageUp") {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (key === "Home") {
+          e.preventDefault();
+          goTo(0);
+        } else if (key === "End") {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (key === "n" || key === "N") {
+          toggleNotes();
+        } else if (key === "g" || key === "G") {
+          toggleOverview();
+        } else if (key === "f" || key === "F") {
+          toggleFullscreen();
+        } else if (key === "t" || key === "T") {
+          toggleTimer();
+        } else if (key === "w" || key === "W") {
+          applyRatio(!is16x9);
+        } else if (key === "b" || key === "B") {
+          toggleSeam();
+        }
+      });
+
+      var touchStartX = null;
+      document.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      document.addEventListener("touchend", function (e) {
+        if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 55) {
+          if (dx < 0) goTo(current + 1);
+          else goTo(current - 1);
+        }
+      }, { passive: true });
+
+      // Init ratio from query param or sessionStorage (default: 32:9 dual 7680x2160)
+      var queryRatio = "";
+      try {
+        var params = new URLSearchParams(window.location.search);
+        queryRatio = params.get("ratio") || "";
+      } catch (e) {}
+      var savedRatio = "";
+      try { savedRatio = sessionStorage.getItem("seminar_ratio") || ""; } catch (e) {}
+      applyRatio((queryRatio || savedRatio) === "16x9");
+
+      var initial = 0;
+      var m = /^#slide-(\d+)$/.exec(window.location.hash || "");
+      if (m) {
+        var parsed = parseInt(m[1], 10) - 1;
+        if (parsed >= 0 && parsed < total) initial = parsed;
+      }
+      goTo(initial);
+    })();
+  </script>
+</body>
+</html>
