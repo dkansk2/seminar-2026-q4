@@ -533,79 +533,30 @@
     body.mode-16x9 .card-mock { padding: 18px 20px; gap: 10px; border-radius: 14px; }
     body.mode-16x9 .card-mock-pill { padding: 11px 14px; font-size: 19px; }
 
-    /* Floating Presentation Controls (screen-relative, not scaled) */
-    .floating-nav {
-      position: fixed;
-      right: 24px;
-      bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(20, 22, 26, 0.82);
-      backdrop-filter: blur(10px);
-      color: #e5e7eb;
-      font-size: 13px;
-      opacity: 0.35;
-      transition: opacity 0.2s ease;
-      z-index: 50;
-    }
-    .floating-nav:hover, .floating-nav:focus-within { opacity: 1; }
-
-    .f-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: #e5e7eb;
-      font-family: inherit;
-      font-size: 13px;
+    /* Minimal Page Number Only (inside scaled stage, aligned with right margin) */
+    .page-num {
+      position: absolute;
+      right: 124px;
+      bottom: 34px;
+      font-size: 26px;
       font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .f-btn:hover { background: rgba(255, 255, 255, 0.15); color: #ffffff; }
-    .f-btn.active { background: var(--accent); color: #ffffff; }
-    .f-btn:disabled { opacity: 0.3; cursor: default; }
-
-    .f-sep {
-      width: 1px;
-      height: 14px;
-      background: rgba(255, 255, 255, 0.2);
-      margin: 0 3px;
-    }
-
-    .f-counter {
       font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      color: #ffffff;
-      padding: 0 8px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      pointer-events: none;
+      z-index: 30;
+      user-select: none;
     }
-    .f-timer { font-variant-numeric: tabular-nums; }
-    .f-timer.warn { color: #fbbf24; }
-    .f-timer.over { color: #f87171; }
-
-    .edge-progress {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 4px;
-      cursor: pointer;
-      z-index: 55;
+    body.is-dark .page-num {
+      color: var(--dark-muted);
     }
-    .edge-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.22s ease;
+    body.mode-16x9 .page-num {
+      right: 56px;
+      bottom: 24px;
+      font-size: 18px;
     }
 
-    /* Speaker notes drawer */
+    /* Speaker notes drawer (opened only via N key) */
     .notes-panel {
       position: fixed;
       left: 24px;
@@ -692,7 +643,7 @@
     .overview-item .ov-title { margin-top: 8px; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.4; }
 
     @media print {
-      .floating-nav, .edge-progress, .notes-panel, .overview-modal, .seam-guide { display: none !important; }
+      .notes-panel, .overview-modal, .seam-guide { display: none !important; }
     }
   </style>
 </head>
@@ -1231,6 +1182,7 @@
         <div class="speaker-note">이상으로 발표를 마치겠습니다. 기술적인 부분부터 전사 공지 문구 기준, 타 부서 활용 아이디어까지 어떤 질문이든 편하게 주시면 답변드리겠습니다. 경청해 주셔서 감사합니다.</div>
       </section>
 
+      <div class="page-num" id="slideCounter" aria-live="polite">01 / 09</div>
     </main>
   </div>
 
@@ -1238,26 +1190,6 @@
     <div class="notes-label">발표자 대본 (N 닫기)</div>
     <p class="notes-text" id="notesText"></p>
   </aside>
-
-  <nav class="floating-nav" aria-label="슬라이드 조작">
-    <a class="f-btn" href="./index.html">목록</a>
-    <span class="f-sep"></span>
-    <button type="button" class="f-btn" id="prevBtn">←</button>
-    <span class="f-counter" id="slideCounter">01 / 09</span>
-    <button type="button" class="f-btn" id="nextBtn">→</button>
-    <span class="f-sep"></span>
-    <button type="button" class="f-btn active" id="ratioBtn" title="화면 비율 전환 (단축키 W)">32:9 (7680)</button>
-    <button type="button" class="f-btn" id="seamBtn" title="듀얼 모니터 중앙 경계선 미리보기 (단축키 B)">경계선</button>
-    <span class="f-sep"></span>
-    <button type="button" class="f-btn f-timer" id="timerBtn" title="클릭 시작/정지 · 더블클릭 초기화">00:00</button>
-    <button type="button" class="f-btn" id="notesBtn" title="단축키 N">대본</button>
-    <button type="button" class="f-btn" id="overviewBtn" title="단축키 G">목차</button>
-    <button type="button" class="f-btn" id="fsBtn" title="단축키 F">전체</button>
-  </nav>
-
-  <div class="edge-progress" id="progressTrack" title="클릭하여 이동">
-    <div class="edge-progress-fill" id="progressFill"></div>
-  </div>
 
   <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
     <div class="overview-head">
@@ -1280,25 +1212,11 @@
       var is16x9 = false;
 
       var counterEl = document.getElementById("slideCounter");
-      var progressFill = document.getElementById("progressFill");
-      var progressTrack = document.getElementById("progressTrack");
       var notesPanel = document.getElementById("notesPanel");
       var notesText = document.getElementById("notesText");
-      var notesBtn = document.getElementById("notesBtn");
       var overviewModal = document.getElementById("overviewModal");
       var overviewGrid = document.getElementById("overviewGrid");
-      var overviewBtn = document.getElementById("overviewBtn");
       var closeOverviewBtn = document.getElementById("closeOverviewBtn");
-      var prevBtn = document.getElementById("prevBtn");
-      var nextBtn = document.getElementById("nextBtn");
-      var fsBtn = document.getElementById("fsBtn");
-      var timerBtn = document.getElementById("timerBtn");
-      var ratioBtn = document.getElementById("ratioBtn");
-      var seamBtn = document.getElementById("seamBtn");
-
-      var timerRunning = false;
-      var timerSeconds = 0;
-      var timerHandle = null;
 
       function pad2(n) { return n < 10 ? "0" + n : String(n); }
 
@@ -1312,13 +1230,6 @@
       function applyRatio(use16x9) {
         is16x9 = !!use16x9;
         document.body.classList.toggle("mode-16x9", is16x9);
-        if (ratioBtn) {
-          ratioBtn.textContent = is16x9 ? "16:9 (3840)" : "32:9 (7680)";
-          ratioBtn.classList.toggle("active", !is16x9);
-        }
-        if (seamBtn) {
-          seamBtn.style.display = is16x9 ? "none" : "";
-        }
         try {
           sessionStorage.setItem("seminar_ratio", is16x9 ? "16x9" : "32x9");
         } catch (e) {}
@@ -1327,41 +1238,7 @@
 
       function toggleSeam() {
         if (is16x9) return;
-        var on = document.body.classList.toggle("show-seam");
-        if (seamBtn) seamBtn.classList.toggle("active", on);
-      }
-
-      function renderTimer() {
-        if (!timerBtn) return;
-        var mins = Math.floor(timerSeconds / 60);
-        var secs = timerSeconds % 60;
-        timerBtn.textContent = pad2(mins) + ":" + pad2(secs);
-        timerBtn.classList.remove("warn", "over");
-        if (timerSeconds >= 600) timerBtn.classList.add("over");
-        else if (timerSeconds >= 420) timerBtn.classList.add("warn");
-      }
-
-      function toggleTimer() {
-        if (timerRunning) {
-          clearInterval(timerHandle);
-          timerHandle = null;
-          timerRunning = false;
-        } else {
-          timerRunning = true;
-          timerHandle = setInterval(function () {
-            timerSeconds += 1;
-            renderTimer();
-          }, 1000);
-        }
-        renderTimer();
-      }
-
-      function resetTimer() {
-        if (timerHandle) clearInterval(timerHandle);
-        timerHandle = null;
-        timerRunning = false;
-        timerSeconds = 0;
-        renderTimer();
+        document.body.classList.toggle("show-seam");
       }
 
       function getSlideTitle(slide, idx) {
@@ -1408,11 +1285,9 @@
 
         var bg = activeSlide.getAttribute("data-bg") || "#ffffff";
         document.body.style.backgroundColor = bg;
+        document.body.classList.toggle("is-dark", activeSlide.classList.contains("dark"));
 
         if (counterEl) counterEl.textContent = pad2(current + 1) + " / " + pad2(total);
-        if (progressFill) progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + "%";
-        if (prevBtn) prevBtn.disabled = current === 0;
-        if (nextBtn) nextBtn.disabled = current === total - 1;
 
         updateNotes();
         if (overviewModal && overviewModal.classList.contains("open")) buildOverview();
@@ -1423,18 +1298,16 @@
       }
 
       function toggleNotes(force) {
-        if (!notesPanel || !notesBtn) return;
+        if (!notesPanel) return;
         var open = typeof force === "boolean" ? force : !notesPanel.classList.contains("open");
         notesPanel.classList.toggle("open", open);
-        notesBtn.classList.toggle("active", open);
       }
 
       function toggleOverview(force) {
-        if (!overviewModal || !overviewBtn) return;
+        if (!overviewModal) return;
         var open = typeof force === "boolean" ? force : !overviewModal.classList.contains("open");
         if (open) buildOverview();
         overviewModal.classList.toggle("open", open);
-        overviewBtn.classList.toggle("active", open);
       }
 
       function toggleFullscreen() {
@@ -1448,28 +1321,15 @@
       }
 
       window.addEventListener("resize", resizeStage);
-      if (prevBtn) prevBtn.addEventListener("click", function () { goTo(current - 1); });
-      if (nextBtn) nextBtn.addEventListener("click", function () { goTo(current + 1); });
-      if (notesBtn) notesBtn.addEventListener("click", function () { toggleNotes(); });
-      if (overviewBtn) overviewBtn.addEventListener("click", function () { toggleOverview(); });
       if (closeOverviewBtn) closeOverviewBtn.addEventListener("click", function () { toggleOverview(false); });
-      if (fsBtn) fsBtn.addEventListener("click", toggleFullscreen);
-      if (ratioBtn) ratioBtn.addEventListener("click", function () { applyRatio(!is16x9); });
-      if (seamBtn) seamBtn.addEventListener("click", toggleSeam);
 
-      if (timerBtn) {
-        timerBtn.addEventListener("click", toggleTimer);
-        timerBtn.addEventListener("dblclick", function (e) { e.preventDefault(); resetTimer(); });
-        renderTimer();
-      }
-
-      if (progressTrack) {
-        progressTrack.addEventListener("click", function (e) {
-          var rect = progressTrack.getBoundingClientRect();
-          var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-          goTo(Math.min(total - 1, Math.floor(ratio * total)));
-        });
-      }
+      window.addEventListener("hashchange", function () {
+        var hm = /^#slide-(\d+)$/.exec(window.location.hash || "");
+        if (hm) {
+          var p = parseInt(hm[1], 10) - 1;
+          if (p >= 0 && p < total && p !== current) goTo(p);
+        }
+      });
 
       document.addEventListener("keydown", function (e) {
         if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
@@ -1499,8 +1359,6 @@
           toggleOverview();
         } else if (key === "f" || key === "F") {
           toggleFullscreen();
-        } else if (key === "t" || key === "T") {
-          toggleTimer();
         } else if (key === "w" || key === "W") {
           applyRatio(!is16x9);
         } else if (key === "b" || key === "B") {
