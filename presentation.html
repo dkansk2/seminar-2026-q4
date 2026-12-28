@@ -15,14 +15,14 @@
       --bento-white: #ffffff;
       --bento-dark: #1c2028;
       --ink: #14161a;
-      --body: #4a5160;
-      --muted: #7c8494;
+      --body: #232832;
+      --muted: #525a6a;
       --line: #e2e5eb;
       --accent: #1648ce;
       --accent-soft: #ecf2ff;
       --dark-ink: #f7f8fa;
-      --dark-body: #aeb5c4;
-      --dark-muted: #747c8c;
+      --dark-body: #dce2ec;
+      --dark-muted: #9aa3b5;
       --dark-line: #2a2f3a;
       --dark-accent: #6da0ff;
     }
@@ -200,13 +200,14 @@
       font-size: 30px;
       line-height: 1.52;
       color: var(--body);
-      font-weight: 400;
+      font-weight: 500;
     }
 
     .lead {
       font-size: 34px;
       line-height: 1.5;
       color: var(--body);
+      font-weight: 500;
     }
 
     .meta {
@@ -302,7 +303,7 @@
       color: #ffffff;
     }
     .kpi-tile.dark-tile .kpi-val { color: #ffffff; }
-    .kpi-tile.dark-tile .kpi-lbl { color: #aeb5c4; }
+    .kpi-tile.dark-tile .kpi-lbl { color: #dce2ec; }
     .kpi-tile.dark-tile .t-label { color: var(--dark-accent); }
 
     .kpi-val {
@@ -366,6 +367,7 @@
       padding-left: 28px;
       font-size: 29px;
       line-height: 1.48;
+      font-weight: 500;
       color: var(--body);
     }
 
@@ -403,6 +405,7 @@
       padding: 26px 20px 26px 0;
       border-bottom: 1.5px solid var(--line);
       color: var(--body);
+      font-weight: 500;
       line-height: 1.42;
       vertical-align: middle;
     }
@@ -417,17 +420,17 @@
     .bar-wrap {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 26px;
     }
     .bar-head {
       display: flex;
       justify-content: space-between;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 700;
       margin-bottom: 10px;
     }
     .bar-track {
-      height: 28px;
+      height: 30px;
       border-radius: 999px;
       background: #e5e8ee;
       overflow: hidden;
@@ -440,36 +443,18 @@
     }
     .bar-new {
       width: 7%;
-      min-width: 44px;
+      min-width: 48px;
       height: 100%;
       border-radius: 999px;
       background: var(--accent);
     }
 
-    /* Notification preview mockup */
-    .card-mock {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .card-mock-pill {
-      background: var(--bento);
-      border-radius: 12px;
-      padding: 16px 20px;
-      font-size: 27px;
-      font-weight: 700;
+    .giant-metric {
+      font-size: 104px;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.04em;
       color: var(--ink);
-    }
-    .tile.tint .card-mock-pill {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .del {
-      text-decoration: line-through;
-      color: #aeb5c2;
     }
 
     /* SVG diagrams */
@@ -526,12 +511,10 @@
     body.mode-16x9 .big-table th { font-size: 16px; padding: 0 12px 12px 0; }
     body.mode-16x9 .big-table td { padding: 17px 12px 17px 0; }
 
-    body.mode-16x9 .bar-wrap { gap: 14px; }
+    body.mode-16x9 .bar-wrap { gap: 16px; }
     body.mode-16x9 .bar-head { font-size: 18px; margin-bottom: 6px; }
-    body.mode-16x9 .bar-track { height: 18px; }
-
-    body.mode-16x9 .card-mock { padding: 18px 20px; gap: 10px; border-radius: 14px; }
-    body.mode-16x9 .card-mock-pill { padding: 11px 14px; font-size: 19px; }
+    body.mode-16x9 .bar-track { height: 20px; }
+    body.mode-16x9 .giant-metric { font-size: 64px; }
 
     /* Minimal Page Number Only (inside scaled stage, aligned with right margin) */
     .page-num {
@@ -662,10 +645,9 @@
             <h1>전 가족사 비밀번호<br>초기화 시스템화</h1>
             <p class="lead">
               한 명이 막혀도 수천 명은 멈추지 않게 —<br>
-              별도 서버 없이 완성한 6개 관계사 10개 이기종 DB 무중단 운영 체계
+              6개 관계사 10개 이기종 DB의 비밀번호 변경·안내를 중단 없이 처리하도록 개선한 사례
             </p>
           </div>
-          <div class="meta">발표 7분 + Q&amp;A 3분 (총 10분) · 듀얼 7680×2160 (32:9) 최적화</div>
         </div>
         <div class="pane right">
           <div class="kpi-grid">
@@ -686,8 +668,8 @@
             <div class="kpi-tile">
               <span class="t-label">OPERATIONS</span>
               <div>
-                <div class="kpi-val">8개 파이프라인</div>
-                <div class="kpi-lbl">변경 · 발송 · 공지 · 엑셀 · 파기</div>
+                <div class="kpi-val">전 과정 자동화</div>
+                <div class="kpi-lbl">변경 · 발송 · 재처리 · 엑셀 추출</div>
               </div>
             </div>
             <div class="kpi-tile">
@@ -708,22 +690,21 @@
       <section class="slide divided" data-bg="#ffffff">
         <div class="pane left">
           <div class="head-group">
-            <span class="kicker">01 · 목표 대비 달성 결과</span>
-            <h2>단순 변경 스크립트에서<br>8종 표준 운영 체계로</h2>
+            <span class="kicker">01 · 기존 문제와 개선 결과</span>
+            <h2>에러로 멈추던 작업을<br>중단 없이 끝까지 실행되도록</h2>
           </div>
           <div class="stack grow">
             <div class="tile">
-              <span class="t-label muted">당초 목표</span>
-              <h3>정기 변경 및 메신저 개별 안내</h3>
-              <p>6개 관계사 재직자 비밀번호 정기 변경, 사내 메신저 발송, 기존 인프라 내 운영</p>
+              <span class="t-label muted">기존 문제</span>
+              <h3>일부 에러 발생 시 작업 중단</h3>
+              <p>6개 관계사 비밀번호 변경·안내 중 일부 오류가 나면 전체가 멈추거나 재처리가 번거로웠습니다.</p>
             </div>
             <div class="tile tint">
-              <span class="t-label">실제 달성 결과</span>
-              <h3>전 생애주기 8개 파이프라인 완비</h3>
+              <span class="t-label">개선 결과</span>
+              <h3>중단 없이 변경 · 발송 · 결과 확인</h3>
               <ul class="pts">
-                <li><strong>변경 · 발송 비동기 분리</strong> + 미발송 선별 재발송</li>
-                <li><strong>2종 엑셀 추출</strong> (수 초 고속 엑셀 + 원천 대조 정밀 엑셀)</li>
-                <li><strong>카드형 일정 공지</strong> + <strong>오프라인 시뮬레이터 · 7일 만료 · 수동 파기</strong></li>
+                <li><strong>변경 · 발송 비동기 분리</strong> + 미발송 건만 선별 재발송</li>
+                <li><strong>결과 엑셀 속도 개선</strong> — 매번 관계사별 원천 대조로 느리던 단계를 덜어내 수 초 내 추출</li>
               </ul>
             </div>
           </div>
@@ -758,7 +739,7 @@
             </div>
           </div>
         </div>
-        <div class="speaker-note">당초 목표는 6개 관계사 비밀번호를 정기 변경하고 메신저로 보내는 것이었습니다. 하지만 실제 현장에 맞추다 보니 재발송, 고속 엑셀, 일정 공지, 시뮬레이터, 수동 파기까지 총 8개 파이프라인으로 확장됐습니다. 오른쪽에 보시듯 10개 이기종 DB, 추가 서버 불가, 메신저 API 속도 제한이라는 세 가지 제약을 동시에 풀어야 했기 때문입니다.</div>
+        <div class="speaker-note">이번 작업의 출발점은 단순합니다. 기존에 돌던 6개 관계사 비밀번호 변경·안내 작업에서 일부 에러가 나면 도중에 멈춰 버리던 문제를, 중단 없이 끝까지 실행되도록 잡는 것이었습니다. 변경과 발송을 분리해 누락 건만 선별 재발송할 수 있게 바꾸고, 매번 원천 DB를 대조하느라 느리던 결과 엑셀도 수 초 만에 뽑도록 개선했습니다. 오른쪽에 보시듯 10개 이기종 DB, 추가 서버 불가, 메신저 API 속도 제한이라는 세 가지 제약을 함께 풀어야 했습니다.</div>
       </section>
 
       <!-- ================================================================
@@ -777,7 +758,7 @@
               <ul class="pts">
                 <li><strong>로그 무노출</strong> — 평문 비밀번호 · 연락처 · 식별자 · 토큰 기록 금지</li>
                 <li><strong>암호화 보관</strong> — 로컬 보관값 대칭키 암호화 적용</li>
-                <li><strong>자동 만료 · 파기</strong> — 발급 7일 후 자동 차단 및 즉시 수동 파기</li>
+                <li><strong>즉시 수동 파기</strong> — 발급 이력은 유지하고 암호화 보관값만 원할 때 즉시 삭제</li>
               </ul>
             </div>
           </div>
@@ -821,7 +802,7 @@
             </tbody>
           </table>
         </div>
-        <div class="speaker-note">6개 관계사에 10개 DB가 서로 다른 엔진과 구형 레거시까지 섞여 있었고, 단독 계정이나 특수 부서 그룹처럼 법인별 예외도 많았습니다. 이를 하나의 표준 파이프라인으로 통합하면서도, 왼쪽 세 가지 보안 경계 원칙에 따라 평문과 연락처, 토큰이 로그에 남지 않도록 철저히 격리했습니다.</div>
+        <div class="speaker-note">6개 관계사에 10개 DB가 서로 다른 엔진과 구형 레거시까지 섞여 있었고, 단독 계정이나 특수 부서 그룹처럼 법인별 예외도 많았습니다. 이를 하나의 표준 운영 체계로 통합하면서도, 왼쪽 세 가지 보안 경계 원칙에 따라 평문과 연락처, 토큰이 로그에 남지 않도록 철저히 격리했습니다.</div>
       </section>
 
       <!-- ================================================================
@@ -836,23 +817,23 @@
           <div class="svg-box">
             <svg viewBox="0 0 1560 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="초기 동기식 중단 흐름">
               <rect x="0" y="16" width="335" height="188" rx="20" fill="#1C2028"/>
-              <text x="32" y="64" fill="#747C8C" font-size="20" font-weight="700">STEP 1</text>
+              <text x="32" y="64" fill="#9AA3B5" font-size="20" font-weight="700">STEP 1</text>
               <text x="32" y="112" fill="#F7F8FA" font-size="32" font-weight="800">6개사 DB 수집</text>
-              <text x="32" y="156" fill="#AEB5C4" font-size="23">10개 원천 DB + SSO</text>
+              <text x="32" y="156" fill="#DCE2EC" font-size="23" font-weight="500">10개 원천 DB + SSO</text>
 
               <path d="M353 110H397M397 110L386 100M397 110L386 120" stroke="#747C8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
               <rect x="415" y="16" width="335" height="188" rx="20" fill="#1C2028"/>
-              <text x="447" y="64" fill="#747C8C" font-size="20" font-weight="700">STEP 2</text>
+              <text x="447" y="64" fill="#9AA3B5" font-size="20" font-weight="700">STEP 2</text>
               <text x="447" y="112" fill="#F7F8FA" font-size="32" font-weight="800">비밀번호 변경</text>
-              <text x="447" y="156" fill="#AEB5C4" font-size="23">저장소 전체 락 점유</text>
+              <text x="447" y="156" fill="#DCE2EC" font-size="23" font-weight="500">저장소 전체 락 점유</text>
 
               <path d="M768 110H812M812 110L801 100M812 110L801 120" stroke="#747C8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
               <rect x="830" y="16" width="335" height="188" rx="20" fill="#1C2028"/>
-              <text x="862" y="64" fill="#747C8C" font-size="20" font-weight="700">STEP 3</text>
+              <text x="862" y="64" fill="#9AA3B5" font-size="20" font-weight="700">STEP 3</text>
               <text x="862" y="112" fill="#F7F8FA" font-size="32" font-weight="800">1명씩 순차 발송</text>
-              <text x="862" y="156" fill="#AEB5C4" font-size="23">속도 제한 · 타임아웃</text>
+              <text x="862" y="156" fill="#DCE2EC" font-size="23" font-weight="500">속도 제한 · 타임아웃</text>
 
               <path d="M1183 110H1227M1227 110L1216 100M1227 110L1216 120" stroke="#D97777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
@@ -878,9 +859,9 @@
           <div class="svg-box">
             <svg viewBox="0 0 1560 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="비동기 로컬 Queue 분리 흐름">
               <rect x="0" y="16" width="335" height="188" rx="20" fill="#1C2028"/>
-              <text x="32" y="64" fill="#747C8C" font-size="20" font-weight="700">JOB 1 · 생성기</text>
+              <text x="32" y="64" fill="#9AA3B5" font-size="20" font-weight="700">JOB 1 · 생성기</text>
               <text x="32" y="112" fill="#F7F8FA" font-size="32" font-weight="800">변경 · 카드 생성</text>
-              <text x="32" y="156" fill="#AEB5C4" font-size="23">적재 후 즉시 종료</text>
+              <text x="32" y="156" fill="#DCE2EC" font-size="23" font-weight="500">적재 후 즉시 종료</text>
 
               <path d="M353 110H397M397 110L386 100M397 110L386 120" stroke="#6DA0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
@@ -894,14 +875,14 @@
               <rect x="820" y="16" width="355" height="188" rx="20" fill="#1C2028"/>
               <text x="852" y="64" fill="#6DA0FF" font-size="20" font-weight="700">JOB 2 · 발송 워커</text>
               <text x="852" y="112" fill="#F7F8FA" font-size="32" font-weight="800">비동기 발송</text>
-              <text x="852" y="156" fill="#AEB5C4" font-size="23">원천 조회 0회 · 2회 재시도</text>
+              <text x="852" y="156" fill="#DCE2EC" font-size="23" font-weight="500">원천 조회 0회 · 2회 재시도</text>
 
               <path d="M1193 110H1237M1237 110L1226 100M1237 110L1226 120" stroke="#6DA0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
               <rect x="1255" y="16" width="305" height="188" rx="20" fill="#1C2028"/>
-              <text x="1285" y="64" fill="#747C8C" font-size="20" font-weight="700">SYNC</text>
+              <text x="1285" y="64" fill="#9AA3B5" font-size="20" font-weight="700">SYNC</text>
               <text x="1285" y="112" fill="#F7F8FA" font-size="32" font-weight="800">영수증 동기화</text>
-              <text x="1285" y="156" fill="#AEB5C4" font-size="23">선별 재발송 · 중복 차단</text>
+              <text x="1285" y="156" fill="#DCE2EC" font-size="23" font-weight="500">선별 재발송 · 중복 차단</text>
             </svg>
           </div>
           <div class="tile">
@@ -954,66 +935,69 @@
       </section>
 
       <!-- ================================================================
-           SLIDE 06 · FIELD DETAILS: 2-PERSON TEST + SIMULATOR + FAST EXCEL
+           SLIDE 06 · PRE-VERIFICATION SIMULATOR (Left) & FAST EXCEL (Right)
            ================================================================ -->
       <section class="slide divided" data-bg="#ffffff">
         <div class="pane left">
           <div class="head-group">
-            <span class="kicker">05 · 현업 체감 디테일 ①</span>
-            <h2>전체 공지 전 2인 테스트와<br>카드 문구 4차 축약</h2>
+            <span class="kicker">05 · 사전 검증 — 오프라인 시뮬레이터</span>
+            <h2>실운영 전 수천 건을<br>먼저 리허설하는 <span class="accent">가상 발송기</span></h2>
+            <p class="lead">“수천 명을 실제로 버틸 수 있을까?”라는 불안을 감이 아니라 검증 데이터로 해소했습니다.</p>
           </div>
-          <div class="grid-2" style="flex:1;align-items:stretch;">
-            <div class="tile">
-              <span class="t-label muted">BEFORE · 초안</span>
-              <div class="card-mock">
-                <strong style="font-size:28px;">비밀번호 변경 일정 안내</strong>
-                <p class="del" style="font-size:24px;">금일은 변경되지 않으며 차주 진행됩니다.</p>
-                <div class="card-mock-pill"><span class="del">금일 일정 | 미변경 (기존 유지)</span></div>
-                <p class="del" style="font-size:23px;">안녕하세요. 변경 시 별도 안내드립니다.</p>
-                <p style="font-size:23px;color:#7c8494;">1. 기존 비번 로그인 · <span class="del">2. 별도 안내... 3. 문의처...</span></p>
+          <div class="rows">
+            <div class="row">
+              <div class="row-num">01</div>
+              <div>
+                <h3>외부 네트워크 완전 차단</h3>
+                <p>실제 사내 메신저로 단 1통도 발송되지 않는 격리 환경에서 대규모 발송 흐름을 그대로 실행합니다.</p>
               </div>
             </div>
-            <div class="tile tint">
-              <span class="t-label">AFTER · 4차 수정본</span>
-              <div class="card-mock">
-                <strong style="font-size:28px;">비밀번호 변경 일정 안내</strong>
-                <div class="card-mock-pill">기존 비밀번호 유지 · 변경 예정일</div>
-                <p style="font-size:25px;color:#14161a;"><strong>핵심 안내</strong><br>· 기존 비밀번호로 정상 로그인</p>
+            <div class="row">
+              <div class="row-num">02</div>
+              <div>
+                <h3>장애 시나리오 · 배속 주입</h3>
+                <p>가상 오류율(속도 제한·타임아웃)과 시간 배속을 지정해 2회차 자동 재시도와 속도 제어를 사전 검증합니다.</p>
               </div>
-              <p style="font-size:24px;color:#1648ce;font-weight:700;">팀장·담당자 2인 사전 확인 후 전사 발송 → 모바일 3초 가독성</p>
+            </div>
+            <div class="row">
+              <div class="row-num">03</div>
+              <div>
+                <h3>영수증 · 대기열 정합성 확인</h3>
+                <p>발송 성공·재시도·실패 상태 동기화와 중복 발송 차단 로직을 실투입 전 완전히 점검합니다.</p>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="pane right">
           <div class="head-group">
-            <span class="kicker">현업 체감 디테일 ② · 사전 검증</span>
-            <h2 class="sub-heading">가상 시뮬레이터 &amp; 고속 엑셀</h2>
+            <span class="kicker">현업 체감 속도 — 결과 엑셀 속도 개선</span>
+            <div class="giant-metric">수 분 → <span class="accent">수 초</span></div>
           </div>
-          <div class="stack grow">
-            <div class="tile">
-              <span class="t-label">오프라인 가상 발송 시뮬레이터</span>
-              <h3>네트워크 차단 상태에서 수천 건 사전 리허설</h3>
-              <p>가상 오류율(속도 제한·타임아웃)과 시간 배속을 지정해 <strong>2회차 재시도·속도 제어·영수증 기록</strong>을 실운영 전 미리 검증합니다.</p>
+          <div class="bar-wrap">
+            <div>
+              <div class="bar-head"><span style="color:#525a6a;">Before · 매번 관계사별 원천 DB 대조</span><span style="color:#525a6a;">수 분 소요</span></div>
+              <div class="bar-track"><div class="bar-old"></div></div>
+            </div>
+            <div>
+              <div class="bar-head"><span>After · 원천 대조 덜어낸 고속 추출</span><span class="accent">수 초 완료</span></div>
+              <div class="bar-track"><div class="bar-new"></div></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="tile tint">
+              <span class="t-label">원인 추적 단축</span>
+              <h3>미발송 사유 코드 자동 기입</h3>
+              <p>SSO 미등록, 사번 중복, 메신저 오류 사유가 엑셀 컬럼에 바로 표시되어 로그를 뒤질 필요가 없습니다.</p>
             </div>
             <div class="tile">
-              <span class="t-label">결과 엑셀 추출 속도 개선</span>
-              <h3>수천 명 결과 엑셀 <span class="accent">수 분 → 수 초</span></h3>
-              <div class="bar-wrap">
-                <div>
-                  <div class="bar-head"><span style="color:#7c8494;">Before · 원천 DB 해시 전수 대조</span><span style="color:#7c8494;">수 분</span></div>
-                  <div class="bar-track"><div class="bar-old"></div></div>
-                </div>
-                <div>
-                  <div class="bar-head"><span>After · 고속 엑셀 (로컬 보관소)</span><span class="accent">수 초</span></div>
-                  <div class="bar-track"><div class="bar-new"></div></div>
-                </div>
-              </div>
-              <p style="font-size:25px;">미발송 사유 코드 자동 기입 · 전 셀 텍스트 처리로 사번 앞자리 0 보존</p>
+              <span class="t-label">병목 제거 · 포맷 보호</span>
+              <h3>원천 대조 덜어내고 · 앞자리 0 보존</h3>
+              <p>기존 관계사별 원천 DB 대조 단계를 덜어내 빠르게 추출하고, 전 셀 텍스트 처리로 사번 깨짐·수식 실행을 차단했습니다.</p>
             </div>
           </div>
         </div>
-        <div class="speaker-note">현장에서 바로 체감한 디테일입니다. 왼쪽처럼 일정 공지 때는 팀장님과 2인 사전 테스트를 하며 중복 문구를 4번이나 덜어내 모바일에서 3초 만에 읽히게 다듬었습니다. 오른쪽에는 네트워크를 끊고 수천 건을 리허설하는 가상 시뮬레이터와, 수 분 걸리던 결과 엑셀을 수 초로 줄이고 실패 사유까지 자동 기입하는 고속 엑셀을 적용했습니다.</div>
+        <div class="speaker-note">운영 안정성과 현업 속도를 끌어올린 두 가지 장치입니다. 왼쪽은 오프라인 가상 발송 시뮬레이터로, 네트워크를 끊고 가상 오류율과 배속을 주어 수천 건 발송과 2회차 재시도를 실운영 전에 미리 검증합니다. 오른쪽은 결과 엑셀 개선으로, 기존에 매번 관계사별 원천 DB를 대조하느라 수 분 걸리던 단계를 덜어내 수 초 만에 빠르게 뽑도록 바꾸고, 미발송 사유 코드와 사번 앞자리 0 보존까지 자동화했습니다.</div>
       </section>
 
       <!-- ================================================================
@@ -1034,12 +1018,12 @@
             <div class="tile">
               <span class="t-label">02</span>
               <h3>동시 실행 차단</h3>
-              <p>8개 파이프라인 공통 잠금 공유 및 잔여 컨테이너 자동 정리</p>
+              <p>모든 운영 작업이 공통 잠금을 공유하고, 잔여 컨테이너 자동 정리</p>
             </div>
             <div class="tile">
               <span class="t-label">03</span>
-              <h3>7일 만료 · 수동 파기</h3>
-              <p>7일 경과 시 평문 차단, 필요 시 기준 시각 이전 보관값 즉시 삭제</p>
+              <h3>즉시 수동 파기</h3>
+              <p>필요 시 기준 시각 이전 암호화 보관값만 즉시 삭제 (발급·발송 이력은 보존)</p>
             </div>
             <div class="tile">
               <span class="t-label">04</span>
@@ -1101,88 +1085,35 @@
             <div class="row">
               <div class="row-num">02</div>
               <div>
-                <h3>실전 전 10분 테스트의 가치</h3>
-                <p>가상 시뮬레이터와 2인 사전 테스트가 수백 건의 현장 문의를 사전에 막아 줍니다.</p>
+                <h3>실전 전 시뮬레이션 검증의 가치</h3>
+                <p>오프라인 가상 발송 리허설이 대규모 실운영의 불안과 사고를 사전에 차단합니다.</p>
               </div>
             </div>
             <div class="row">
               <div class="row-num">03</div>
               <div>
-                <h3>현업 접점 디테일이 완성도</h3>
-                <p>안내 문구 한 줄, 엑셀 추출 속도 같은 마지막 접점이 시스템 전체의 신뢰를 결정합니다.</p>
+                <h3>현업 대응 속도가 시스템의 완성도</h3>
+                <p>수 초 고속 엑셀과 명확한 실패 사유 코드 같은 운영 접점이 시스템 전체의 신뢰를 결정합니다.</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="pane right">
-          <div class="head-group">
-            <span class="kicker">2027년 새로운 도전</span>
-            <h2>내년 가장 먼저 시도할 1가지</h2>
-          </div>
-          <div class="stack grow">
-            <div class="tile cobalt">
-              <span class="t-label">2027 FIRST STEP</span>
-              <h3>6개 관계사 재직·퇴사자 판별 및<br>통합 계정 식별 기준 표준화 착수</h3>
-              <p>올해 10개 DB를 직접 엮으며 확인한 법인별 데이터 격차를 근본적으로 줄이겠습니다.</p>
-            </div>
-            <div class="grid-2">
-              <div class="tile">
-                <span class="t-label">기술 확산</span>
-                <h3>비동기 · 시뮬레이션 템플릿</h3>
-                <p>대규모 정기 배치 업무에 무중단 패턴을 표준으로 재활용</p>
-              </div>
-              <div class="tile">
-                <span class="t-label">타 부서 개방</span>
-                <h3>카드형 공지 · 2인 테스트</h3>
-                <p>교육·행사·제도 안내에도 쉽게 붙여 쓰는 공통 모듈로 확장</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="speaker-note">올해 가장 크게 배운 점은 왼쪽 세 가지입니다. 에러가 나도 멈추지 않는 구조, 10분 사전 테스트의 힘, 그리고 안내 문구와 엑셀 같은 현장 디테일입니다. 2027년에는 오른쪽처럼 6개 관계사의 재직·계정 식별 기준 표준화부터 가장 먼저 착수하고, 검증된 비동기 패턴과 카드형 공지 모듈을 타 부서 업무에도 확산하겠습니다.</div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 09 · CLOSING & Q&A (Warm Stone)
-           ================================================================ -->
-      <section class="slide stone divided" data-bg="#f6f6f4">
-        <div class="pane left">
           <div class="kicker">08 · Q&amp;A</div>
           <div class="head-group" style="margin:auto 0;">
             <h1>감사합니다<br>편하게 질문해 주세요</h1>
             <p class="lead">
               별도 서버가 없어 포기하는 대신,<br>
-              <strong>분리 · 격리 · 사전 테스트</strong> 원칙으로<br>
+              <strong style="color:#ffffff;">분리 · 격리 · 사전 시뮬레이션</strong> 원칙으로<br>
               6개 관계사 수천 명의 무중단 보안 운영을 현실로 만들었습니다.
             </p>
           </div>
-          <div class="meta">Q&amp;A 3분 · 타 부서 관점의 의견과 질문 환영합니다</div>
         </div>
-
-        <div class="pane right">
-          <div class="stack grow">
-            <div class="tile">
-              <span class="t-label">기획 · HR 부서 관점</span>
-              <h3>전사 공지 문구 축약 기준</h3>
-              <p>2인 테스트하며 문구를 4번 줄였을 때, 직원이 헷갈리지 않게 만든 기준과 실제 반응</p>
-            </div>
-            <div class="tile">
-              <span class="t-label">디자인 · 영업 부서 관점</span>
-              <h3>카드형 공지 · 사전 테스트 재활용</h3>
-              <p>사내 메신저 알림 카드와 테스트 발송 기능을 타 부서 정기 안내·캠페인에 활용하는 방법</p>
-            </div>
-            <div class="tile">
-              <span class="t-label">개발 · 운영팀 관점</span>
-              <h3>로컬 Queue · 무중단 격리 노하우</h3>
-              <p>별도 서버 없이 CI/CD와 로컬 Queue로 운영할 때 가장 신경 쓴 안전장치와 시뮬레이터 구성</p>
-            </div>
-          </div>
-        </div>
-        <div class="speaker-note">이상으로 발표를 마치겠습니다. 기술적인 부분부터 전사 공지 문구 기준, 타 부서 활용 아이디어까지 어떤 질문이든 편하게 주시면 답변드리겠습니다. 경청해 주셔서 감사합니다.</div>
+        <div class="speaker-note">올해 가장 크게 배운 점은 왼쪽 세 가지입니다. 에러가 나도 멈추지 않는 구조, 실전 전 시뮬레이션 검증의 가치, 그리고 수 초 고속 엑셀과 실패 사유 코드 같은 현업 대응 속도입니다. 별도 서버가 없어 포기하는 대신 분리·격리·사전 시뮬레이션 원칙으로 6개 관계사 수천 명의 무중단 보안 운영을 현실로 만들었습니다. 이상으로 발표를 마치겠습니다. 편하게 질문해 주세요. 감사합니다.</div>
       </section>
 
-      <div class="page-num" id="slideCounter" aria-live="polite">01 / 09</div>
+      <div class="page-num" id="slideCounter" aria-live="polite">01 / 08</div>
     </main>
   </div>
 
@@ -1193,7 +1124,7 @@
 
   <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="슬라이드 목차">
     <div class="overview-head">
-      <h2>전 가족사 비밀번호 초기화 시스템화 · 전체 목차 (9장)</h2>
+      <h2>전 가족사 비밀번호 초기화 시스템화 · 전체 목차 (8장)</h2>
       <button type="button" class="ov-close" id="closeOverviewBtn">닫기 (ESC)</button>
     </div>
     <div class="overview-grid" id="overviewGrid"></div>
